@@ -221,6 +221,52 @@ func (c *GRPCClient) GetFrontendResources(ctx context.Context, deviceID string) 
 	return resp.Resources, nil
 }
 
+// Device Data methods
+func (c *GRPCClient) SaveDeviceData(ctx context.Context, productKey, deviceKey string, payload map[string]interface{}) (*DeviceData, error) {
+	resp, err := c.client.SaveDeviceData(ctx, &pb.SaveDeviceDataRequest{
+		ProductKey: productKey,
+		DeviceKey:  deviceKey,
+		Payload:    convertMapToStringMap(payload),
+	})
+	if err != nil {
+		return nil, err
+	}
+	if resp.Error != "" {
+		return nil, fmt.Errorf(resp.Error)
+	}
+	return protoToDeviceData(resp.Data), nil
+}
+
+func (c *GRPCClient) GetDeviceData(ctx context.Context, dataID string) (*DeviceData, error) {
+	resp, err := c.client.GetDeviceData(ctx, &pb.GetDeviceDataRequest{DataId: dataID})
+	if err != nil {
+		return nil, err
+	}
+	if resp.Error != "" {
+		return nil, fmt.Errorf(resp.Error)
+	}
+	return protoToDeviceData(resp.Data), nil
+}
+
+func (c *GRPCClient) ListDeviceData(ctx context.Context, deviceID string, limit int) ([]*DeviceData, error) {
+	resp, err := c.client.ListDeviceData(ctx, &pb.ListDeviceDataRequest{
+		DeviceId: deviceID,
+		Limit:    int32(limit),
+	})
+	if err != nil {
+		return nil, err
+	}
+	if resp.Error != "" {
+		return nil, fmt.Errorf(resp.Error)
+	}
+
+	dataList := make([]*DeviceData, len(resp.DataList))
+	for i, d := range resp.DataList {
+		dataList[i] = protoToDeviceData(d)
+	}
+	return dataList, nil
+}
+
 type GRPCServer struct {
 	pb.UnimplementedIoTServer
 	Impl IoTPlugin
@@ -370,6 +416,36 @@ func (s *GRPCServer) GetFrontendResources(ctx context.Context, req *pb.GetFronte
 	return &pb.GetFrontendResourcesResponse{Resources: resources}, nil
 }
 
+// Device Data methods
+func (s *GRPCServer) SaveDeviceData(ctx context.Context, req *pb.SaveDeviceDataRequest) (*pb.SaveDeviceDataResponse, error) {
+	data, err := s.Impl.SaveDeviceData(ctx, req.ProductKey, req.DeviceKey, convertStringMapToInterfaceMap(req.Payload))
+	if err != nil {
+		return &pb.SaveDeviceDataResponse{Error: err.Error()}, nil
+	}
+	return &pb.SaveDeviceDataResponse{Data: deviceDataToProto(data)}, nil
+}
+
+func (s *GRPCServer) GetDeviceData(ctx context.Context, req *pb.GetDeviceDataRequest) (*pb.GetDeviceDataResponse, error) {
+	data, err := s.Impl.GetDeviceData(ctx, req.DataId)
+	if err != nil {
+		return &pb.GetDeviceDataResponse{Error: err.Error()}, nil
+	}
+	return &pb.GetDeviceDataResponse{Data: deviceDataToProto(data)}, nil
+}
+
+func (s *GRPCServer) ListDeviceData(ctx context.Context, req *pb.ListDeviceDataRequest) (*pb.ListDeviceDataResponse, error) {
+	dataList, err := s.Impl.ListDeviceData(ctx, req.DeviceId, int(req.Limit))
+	if err != nil {
+		return &pb.ListDeviceDataResponse{Error: err.Error()}, nil
+	}
+
+	protoDataList := make([]*pb.DeviceDataInfo, len(dataList))
+	for i, d := range dataList {
+		protoDataList[i] = deviceDataToProto(d)
+	}
+	return &pb.ListDeviceDataResponse{DataList: protoDataList}, nil
+}
+
 // Helper functions
 func convertMapToStringMap(m map[string]interface{}) map[string]string {
 	result := make(map[string]string)
@@ -480,5 +556,37 @@ func deviceToProto(d *Device) *pb.DeviceInfo {
 		Enabled:     d.Enabled,
 		CreatedAt:   d.CreatedAt,
 		UpdatedAt:   d.UpdatedAt,
+	}
+}
+
+func protoToDeviceData(d *pb.DeviceDataInfo) *DeviceData {
+	if d == nil {
+		return nil
+	}
+	return &DeviceData{
+		ID:         d.Id,
+		DeviceID:   d.DeviceId,
+		ProductKey: d.ProductKey,
+		DeviceKey:  d.DeviceKey,
+		DataType:   d.DataType,
+		Payload:    convertStringMapToInterfaceMap(d.Payload),
+		Timestamp:  d.Timestamp,
+		RawPayload: d.RawPayload,
+	}
+}
+
+func deviceDataToProto(d *DeviceData) *pb.DeviceDataInfo {
+	if d == nil {
+		return nil
+	}
+	return &pb.DeviceDataInfo{
+		Id:         d.ID,
+		DeviceId:   d.DeviceID,
+		ProductKey: d.ProductKey,
+		DeviceKey:  d.DeviceKey,
+		DataType:   d.DataType,
+		Payload:    convertMapToStringMap(d.Payload),
+		Timestamp:  d.Timestamp,
+		RawPayload: d.RawPayload,
 	}
 }

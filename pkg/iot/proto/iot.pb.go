@@ -285,6 +285,106 @@ func (x *DeviceInfo) GetUpdatedAt() int64 {
 	return 0
 }
 
+type DeviceDataInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DeviceId      string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	ProductKey    string                 `protobuf:"bytes,3,opt,name=product_key,json=productKey,proto3" json:"product_key,omitempty"`
+	DeviceKey     string                 `protobuf:"bytes,4,opt,name=device_key,json=deviceKey,proto3" json:"device_key,omitempty"`
+	DataType      string                 `protobuf:"bytes,5,opt,name=data_type,json=dataType,proto3" json:"data_type,omitempty"`
+	Payload       map[string]string      `protobuf:"bytes,6,rep,name=payload,proto3" json:"payload,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Timestamp     int64                  `protobuf:"varint,7,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	RawPayload    string                 `protobuf:"bytes,8,opt,name=raw_payload,json=rawPayload,proto3" json:"raw_payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceDataInfo) Reset() {
+	*x = DeviceDataInfo{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceDataInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceDataInfo) ProtoMessage() {}
+
+func (x *DeviceDataInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceDataInfo.ProtoReflect.Descriptor instead.
+func (*DeviceDataInfo) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DeviceDataInfo) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeviceDataInfo) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *DeviceDataInfo) GetProductKey() string {
+	if x != nil {
+		return x.ProductKey
+	}
+	return ""
+}
+
+func (x *DeviceDataInfo) GetDeviceKey() string {
+	if x != nil {
+		return x.DeviceKey
+	}
+	return ""
+}
+
+func (x *DeviceDataInfo) GetDataType() string {
+	if x != nil {
+		return x.DataType
+	}
+	return ""
+}
+
+func (x *DeviceDataInfo) GetPayload() map[string]string {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *DeviceDataInfo) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+func (x *DeviceDataInfo) GetRawPayload() string {
+	if x != nil {
+		return x.RawPayload
+	}
+	return ""
+}
+
 // Product RPCs
 type RegisterProductRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -301,7 +401,7 @@ type RegisterProductRequest struct {
 
 func (x *RegisterProductRequest) Reset() {
 	*x = RegisterProductRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[2]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -313,7 +413,7 @@ func (x *RegisterProductRequest) String() string {
 func (*RegisterProductRequest) ProtoMessage() {}
 
 func (x *RegisterProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[2]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -326,7 +426,7 @@ func (x *RegisterProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterProductRequest.ProtoReflect.Descriptor instead.
 func (*RegisterProductRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{2}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *RegisterProductRequest) GetName() string {
@@ -388,7 +488,7 @@ type RegisterProductResponse struct {
 
 func (x *RegisterProductResponse) Reset() {
 	*x = RegisterProductResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[3]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -400,7 +500,7 @@ func (x *RegisterProductResponse) String() string {
 func (*RegisterProductResponse) ProtoMessage() {}
 
 func (x *RegisterProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[3]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -413,7 +513,7 @@ func (x *RegisterProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterProductResponse.ProtoReflect.Descriptor instead.
 func (*RegisterProductResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{3}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RegisterProductResponse) GetProduct() *ProductInfo {
@@ -439,7 +539,7 @@ type GetProductRequest struct {
 
 func (x *GetProductRequest) Reset() {
 	*x = GetProductRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[4]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +551,7 @@ func (x *GetProductRequest) String() string {
 func (*GetProductRequest) ProtoMessage() {}
 
 func (x *GetProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[4]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -464,7 +564,7 @@ func (x *GetProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductRequest.ProtoReflect.Descriptor instead.
 func (*GetProductRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{4}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetProductRequest) GetProductId() string {
@@ -484,7 +584,7 @@ type GetProductResponse struct {
 
 func (x *GetProductResponse) Reset() {
 	*x = GetProductResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[5]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -496,7 +596,7 @@ func (x *GetProductResponse) String() string {
 func (*GetProductResponse) ProtoMessage() {}
 
 func (x *GetProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[5]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -509,7 +609,7 @@ func (x *GetProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductResponse.ProtoReflect.Descriptor instead.
 func (*GetProductResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{5}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetProductResponse) GetProduct() *ProductInfo {
@@ -535,7 +635,7 @@ type ListProductsRequest struct {
 
 func (x *ListProductsRequest) Reset() {
 	*x = ListProductsRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[6]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +647,7 @@ func (x *ListProductsRequest) String() string {
 func (*ListProductsRequest) ProtoMessage() {}
 
 func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[6]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +660,7 @@ func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsRequest.ProtoReflect.Descriptor instead.
 func (*ListProductsRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{6}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListProductsRequest) GetProductType() string {
@@ -580,7 +680,7 @@ type ListProductsResponse struct {
 
 func (x *ListProductsResponse) Reset() {
 	*x = ListProductsResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[7]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -592,7 +692,7 @@ func (x *ListProductsResponse) String() string {
 func (*ListProductsResponse) ProtoMessage() {}
 
 func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[7]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -605,7 +705,7 @@ func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsResponse.ProtoReflect.Descriptor instead.
 func (*ListProductsResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{7}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListProductsResponse) GetProducts() []*ProductInfo {
@@ -631,7 +731,7 @@ type DeleteProductRequest struct {
 
 func (x *DeleteProductRequest) Reset() {
 	*x = DeleteProductRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[8]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -643,7 +743,7 @@ func (x *DeleteProductRequest) String() string {
 func (*DeleteProductRequest) ProtoMessage() {}
 
 func (x *DeleteProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[8]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -656,7 +756,7 @@ func (x *DeleteProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProductRequest.ProtoReflect.Descriptor instead.
 func (*DeleteProductRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{8}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *DeleteProductRequest) GetProductId() string {
@@ -675,7 +775,7 @@ type DeleteProductResponse struct {
 
 func (x *DeleteProductResponse) Reset() {
 	*x = DeleteProductResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[9]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -687,7 +787,7 @@ func (x *DeleteProductResponse) String() string {
 func (*DeleteProductResponse) ProtoMessage() {}
 
 func (x *DeleteProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[9]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -700,7 +800,7 @@ func (x *DeleteProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProductResponse.ProtoReflect.Descriptor instead.
 func (*DeleteProductResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{9}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteProductResponse) GetError() string {
@@ -723,7 +823,7 @@ type UpdateProductRequest struct {
 
 func (x *UpdateProductRequest) Reset() {
 	*x = UpdateProductRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[10]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -735,7 +835,7 @@ func (x *UpdateProductRequest) String() string {
 func (*UpdateProductRequest) ProtoMessage() {}
 
 func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[10]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -748,7 +848,7 @@ func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{10}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateProductRequest) GetProductId() string {
@@ -795,7 +895,7 @@ type UpdateProductResponse struct {
 
 func (x *UpdateProductResponse) Reset() {
 	*x = UpdateProductResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[11]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -807,7 +907,7 @@ func (x *UpdateProductResponse) String() string {
 func (*UpdateProductResponse) ProtoMessage() {}
 
 func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[11]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -820,7 +920,7 @@ func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProductResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{11}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateProductResponse) GetError() string {
@@ -840,7 +940,7 @@ type EnableProductRequest struct {
 
 func (x *EnableProductRequest) Reset() {
 	*x = EnableProductRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[12]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -852,7 +952,7 @@ func (x *EnableProductRequest) String() string {
 func (*EnableProductRequest) ProtoMessage() {}
 
 func (x *EnableProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[12]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -865,7 +965,7 @@ func (x *EnableProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableProductRequest.ProtoReflect.Descriptor instead.
 func (*EnableProductRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{12}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *EnableProductRequest) GetProductId() string {
@@ -891,7 +991,7 @@ type EnableProductResponse struct {
 
 func (x *EnableProductResponse) Reset() {
 	*x = EnableProductResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[13]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -903,7 +1003,7 @@ func (x *EnableProductResponse) String() string {
 func (*EnableProductResponse) ProtoMessage() {}
 
 func (x *EnableProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[13]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -916,7 +1016,7 @@ func (x *EnableProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableProductResponse.ProtoReflect.Descriptor instead.
 func (*EnableProductResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{13}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *EnableProductResponse) GetError() string {
@@ -943,7 +1043,7 @@ type RegisterDeviceRequest struct {
 
 func (x *RegisterDeviceRequest) Reset() {
 	*x = RegisterDeviceRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[14]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -955,7 +1055,7 @@ func (x *RegisterDeviceRequest) String() string {
 func (*RegisterDeviceRequest) ProtoMessage() {}
 
 func (x *RegisterDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[14]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -968,7 +1068,7 @@ func (x *RegisterDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeviceRequest.ProtoReflect.Descriptor instead.
 func (*RegisterDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{14}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *RegisterDeviceRequest) GetName() string {
@@ -1037,7 +1137,7 @@ type RegisterDeviceResponse struct {
 
 func (x *RegisterDeviceResponse) Reset() {
 	*x = RegisterDeviceResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[15]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1049,7 +1149,7 @@ func (x *RegisterDeviceResponse) String() string {
 func (*RegisterDeviceResponse) ProtoMessage() {}
 
 func (x *RegisterDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[15]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1162,7 @@ func (x *RegisterDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeviceResponse.ProtoReflect.Descriptor instead.
 func (*RegisterDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{15}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RegisterDeviceResponse) GetDevice() *DeviceInfo {
@@ -1088,7 +1188,7 @@ type GetDeviceRequest struct {
 
 func (x *GetDeviceRequest) Reset() {
 	*x = GetDeviceRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[16]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1100,7 +1200,7 @@ func (x *GetDeviceRequest) String() string {
 func (*GetDeviceRequest) ProtoMessage() {}
 
 func (x *GetDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[16]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1113,7 +1213,7 @@ func (x *GetDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{16}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetDeviceRequest) GetDeviceId() string {
@@ -1133,7 +1233,7 @@ type GetDeviceResponse struct {
 
 func (x *GetDeviceResponse) Reset() {
 	*x = GetDeviceResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[17]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1145,7 +1245,7 @@ func (x *GetDeviceResponse) String() string {
 func (*GetDeviceResponse) ProtoMessage() {}
 
 func (x *GetDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[17]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1158,7 +1258,7 @@ func (x *GetDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{17}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetDeviceResponse) GetDevice() *DeviceInfo {
@@ -1186,7 +1286,7 @@ type ListDevicesRequest struct {
 
 func (x *ListDevicesRequest) Reset() {
 	*x = ListDevicesRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[18]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1198,7 +1298,7 @@ func (x *ListDevicesRequest) String() string {
 func (*ListDevicesRequest) ProtoMessage() {}
 
 func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[18]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1211,7 +1311,7 @@ func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesRequest.ProtoReflect.Descriptor instead.
 func (*ListDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{18}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListDevicesRequest) GetDeviceType() string {
@@ -1245,7 +1345,7 @@ type ListDevicesResponse struct {
 
 func (x *ListDevicesResponse) Reset() {
 	*x = ListDevicesResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[19]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1257,7 +1357,7 @@ func (x *ListDevicesResponse) String() string {
 func (*ListDevicesResponse) ProtoMessage() {}
 
 func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[19]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1270,7 +1370,7 @@ func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesResponse.ProtoReflect.Descriptor instead.
 func (*ListDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{19}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListDevicesResponse) GetDevices() []*DeviceInfo {
@@ -1296,7 +1396,7 @@ type DeleteDeviceRequest struct {
 
 func (x *DeleteDeviceRequest) Reset() {
 	*x = DeleteDeviceRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[20]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1308,7 +1408,7 @@ func (x *DeleteDeviceRequest) String() string {
 func (*DeleteDeviceRequest) ProtoMessage() {}
 
 func (x *DeleteDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[20]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1321,7 +1421,7 @@ func (x *DeleteDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeviceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{20}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeleteDeviceRequest) GetDeviceId() string {
@@ -1340,7 +1440,7 @@ type DeleteDeviceResponse struct {
 
 func (x *DeleteDeviceResponse) Reset() {
 	*x = DeleteDeviceResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[21]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1352,7 +1452,7 @@ func (x *DeleteDeviceResponse) String() string {
 func (*DeleteDeviceResponse) ProtoMessage() {}
 
 func (x *DeleteDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[21]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1365,7 +1465,7 @@ func (x *DeleteDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeviceResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{21}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeleteDeviceResponse) GetError() string {
@@ -1388,7 +1488,7 @@ type UpdateDeviceRequest struct {
 
 func (x *UpdateDeviceRequest) Reset() {
 	*x = UpdateDeviceRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[22]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1500,7 @@ func (x *UpdateDeviceRequest) String() string {
 func (*UpdateDeviceRequest) ProtoMessage() {}
 
 func (x *UpdateDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[22]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1413,7 +1513,7 @@ func (x *UpdateDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{22}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UpdateDeviceRequest) GetDeviceId() string {
@@ -1460,7 +1560,7 @@ type UpdateDeviceResponse struct {
 
 func (x *UpdateDeviceResponse) Reset() {
 	*x = UpdateDeviceResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[23]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1472,7 +1572,7 @@ func (x *UpdateDeviceResponse) String() string {
 func (*UpdateDeviceResponse) ProtoMessage() {}
 
 func (x *UpdateDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[23]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1485,7 +1585,7 @@ func (x *UpdateDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{23}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UpdateDeviceResponse) GetError() string {
@@ -1505,7 +1605,7 @@ type EnableDeviceRequest struct {
 
 func (x *EnableDeviceRequest) Reset() {
 	*x = EnableDeviceRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[24]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1517,7 +1617,7 @@ func (x *EnableDeviceRequest) String() string {
 func (*EnableDeviceRequest) ProtoMessage() {}
 
 func (x *EnableDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[24]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1530,7 +1630,7 @@ func (x *EnableDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableDeviceRequest.ProtoReflect.Descriptor instead.
 func (*EnableDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{24}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *EnableDeviceRequest) GetDeviceId() string {
@@ -1556,7 +1656,7 @@ type EnableDeviceResponse struct {
 
 func (x *EnableDeviceResponse) Reset() {
 	*x = EnableDeviceResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[25]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1568,7 +1668,7 @@ func (x *EnableDeviceResponse) String() string {
 func (*EnableDeviceResponse) ProtoMessage() {}
 
 func (x *EnableDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[25]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1581,7 +1681,7 @@ func (x *EnableDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableDeviceResponse.ProtoReflect.Descriptor instead.
 func (*EnableDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{25}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *EnableDeviceResponse) GetError() string {
@@ -1600,7 +1700,7 @@ type GetFrontendResourcesRequest struct {
 
 func (x *GetFrontendResourcesRequest) Reset() {
 	*x = GetFrontendResourcesRequest{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[26]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1612,7 +1712,7 @@ func (x *GetFrontendResourcesRequest) String() string {
 func (*GetFrontendResourcesRequest) ProtoMessage() {}
 
 func (x *GetFrontendResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[26]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1625,7 +1725,7 @@ func (x *GetFrontendResourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFrontendResourcesRequest.ProtoReflect.Descriptor instead.
 func (*GetFrontendResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{26}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetFrontendResourcesRequest) GetDeviceId() string {
@@ -1645,7 +1745,7 @@ type GetFrontendResourcesResponse struct {
 
 func (x *GetFrontendResourcesResponse) Reset() {
 	*x = GetFrontendResourcesResponse{}
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[27]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1657,7 +1757,7 @@ func (x *GetFrontendResourcesResponse) String() string {
 func (*GetFrontendResourcesResponse) ProtoMessage() {}
 
 func (x *GetFrontendResourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_iot_proto_iot_proto_msgTypes[27]
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1670,7 +1770,7 @@ func (x *GetFrontendResourcesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFrontendResourcesResponse.ProtoReflect.Descriptor instead.
 func (*GetFrontendResourcesResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{27}
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetFrontendResourcesResponse) GetResources() map[string][]byte {
@@ -1681,6 +1781,319 @@ func (x *GetFrontendResourcesResponse) GetResources() map[string][]byte {
 }
 
 func (x *GetFrontendResourcesResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+// Device Data RPCs
+type SaveDeviceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductKey    string                 `protobuf:"bytes,1,opt,name=product_key,json=productKey,proto3" json:"product_key,omitempty"`
+	DeviceKey     string                 `protobuf:"bytes,2,opt,name=device_key,json=deviceKey,proto3" json:"device_key,omitempty"`
+	Payload       map[string]string      `protobuf:"bytes,3,rep,name=payload,proto3" json:"payload,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveDeviceDataRequest) Reset() {
+	*x = SaveDeviceDataRequest{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveDeviceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveDeviceDataRequest) ProtoMessage() {}
+
+func (x *SaveDeviceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveDeviceDataRequest.ProtoReflect.Descriptor instead.
+func (*SaveDeviceDataRequest) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *SaveDeviceDataRequest) GetProductKey() string {
+	if x != nil {
+		return x.ProductKey
+	}
+	return ""
+}
+
+func (x *SaveDeviceDataRequest) GetDeviceKey() string {
+	if x != nil {
+		return x.DeviceKey
+	}
+	return ""
+}
+
+func (x *SaveDeviceDataRequest) GetPayload() map[string]string {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+type SaveDeviceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          *DeviceDataInfo        `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Error         string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveDeviceDataResponse) Reset() {
+	*x = SaveDeviceDataResponse{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveDeviceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveDeviceDataResponse) ProtoMessage() {}
+
+func (x *SaveDeviceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveDeviceDataResponse.ProtoReflect.Descriptor instead.
+func (*SaveDeviceDataResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SaveDeviceDataResponse) GetData() *DeviceDataInfo {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SaveDeviceDataResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+type GetDeviceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DataId        string                 `protobuf:"bytes,1,opt,name=data_id,json=dataId,proto3" json:"data_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDeviceDataRequest) Reset() {
+	*x = GetDeviceDataRequest{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDeviceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDeviceDataRequest) ProtoMessage() {}
+
+func (x *GetDeviceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDeviceDataRequest.ProtoReflect.Descriptor instead.
+func (*GetDeviceDataRequest) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *GetDeviceDataRequest) GetDataId() string {
+	if x != nil {
+		return x.DataId
+	}
+	return ""
+}
+
+type GetDeviceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          *DeviceDataInfo        `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Error         string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDeviceDataResponse) Reset() {
+	*x = GetDeviceDataResponse{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDeviceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDeviceDataResponse) ProtoMessage() {}
+
+func (x *GetDeviceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDeviceDataResponse.ProtoReflect.Descriptor instead.
+func (*GetDeviceDataResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GetDeviceDataResponse) GetData() *DeviceDataInfo {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *GetDeviceDataResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+type ListDeviceDataRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeviceDataRequest) Reset() {
+	*x = ListDeviceDataRequest{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeviceDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeviceDataRequest) ProtoMessage() {}
+
+func (x *ListDeviceDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeviceDataRequest.ProtoReflect.Descriptor instead.
+func (*ListDeviceDataRequest) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListDeviceDataRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *ListDeviceDataRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListDeviceDataResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DataList      []*DeviceDataInfo      `protobuf:"bytes,1,rep,name=data_list,json=dataList,proto3" json:"data_list,omitempty"`
+	Error         string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeviceDataResponse) Reset() {
+	*x = ListDeviceDataResponse{}
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeviceDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeviceDataResponse) ProtoMessage() {}
+
+func (x *ListDeviceDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_iot_proto_iot_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeviceDataResponse.ProtoReflect.Descriptor instead.
+func (*ListDeviceDataResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_iot_proto_iot_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ListDeviceDataResponse) GetDataList() []*DeviceDataInfo {
+	if x != nil {
+		return x.DataList
+	}
+	return nil
+}
+
+func (x *ListDeviceDataResponse) GetError() string {
 	if x != nil {
 		return x.Error
 	}
@@ -1737,6 +2150,21 @@ const file_pkg_iot_proto_iot_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd1\x02\n" +
+	"\x0eDeviceDataInfo\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\tdevice_id\x18\x02 \x01(\tR\bdeviceId\x12\x1f\n" +
+	"\vproduct_key\x18\x03 \x01(\tR\n" +
+	"productKey\x12\x1d\n" +
+	"\n" +
+	"device_key\x18\x04 \x01(\tR\tdeviceKey\x12\x1b\n" +
+	"\tdata_type\x18\x05 \x01(\tR\bdataType\x12:\n" +
+	"\apayload\x18\x06 \x03(\v2 .iot.DeviceDataInfo.PayloadEntryR\apayload\x12\x1c\n" +
+	"\ttimestamp\x18\a \x01(\x03R\ttimestamp\x12\x1f\n" +
+	"\vraw_payload\x18\b \x01(\tR\n" +
+	"rawPayload\x1a:\n" +
+	"\fPayloadEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xcb\x03\n" +
 	"\x16RegisterProductRequest\x12\x12\n" +
@@ -1857,7 +2285,30 @@ const file_pkg_iot_proto_iot_proto_rawDesc = "" +
 	"\x05error\x18\x02 \x01(\tR\x05error\x1a<\n" +
 	"\x0eResourcesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\fR\x05value:\x028\x012\xa4\a\n" +
+	"\x05value\x18\x02 \x01(\fR\x05value:\x028\x01\"\xd6\x01\n" +
+	"\x15SaveDeviceDataRequest\x12\x1f\n" +
+	"\vproduct_key\x18\x01 \x01(\tR\n" +
+	"productKey\x12\x1d\n" +
+	"\n" +
+	"device_key\x18\x02 \x01(\tR\tdeviceKey\x12A\n" +
+	"\apayload\x18\x03 \x03(\v2'.iot.SaveDeviceDataRequest.PayloadEntryR\apayload\x1a:\n" +
+	"\fPayloadEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"W\n" +
+	"\x16SaveDeviceDataResponse\x12'\n" +
+	"\x04data\x18\x01 \x01(\v2\x13.iot.DeviceDataInfoR\x04data\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"/\n" +
+	"\x14GetDeviceDataRequest\x12\x17\n" +
+	"\adata_id\x18\x01 \x01(\tR\x06dataId\"V\n" +
+	"\x15GetDeviceDataResponse\x12'\n" +
+	"\x04data\x18\x01 \x01(\v2\x13.iot.DeviceDataInfoR\x04data\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"J\n" +
+	"\x15ListDeviceDataRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\"`\n" +
+	"\x16ListDeviceDataResponse\x120\n" +
+	"\tdata_list\x18\x01 \x03(\v2\x13.iot.DeviceDataInfoR\bdataList\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error2\x82\t\n" +
 	"\x03IoT\x12L\n" +
 	"\x0fRegisterProduct\x12\x1b.iot.RegisterProductRequest\x1a\x1c.iot.RegisterProductResponse\x12=\n" +
 	"\n" +
@@ -1871,7 +2322,10 @@ const file_pkg_iot_proto_iot_proto_rawDesc = "" +
 	"\vListDevices\x12\x17.iot.ListDevicesRequest\x1a\x18.iot.ListDevicesResponse\x12C\n" +
 	"\fDeleteDevice\x12\x18.iot.DeleteDeviceRequest\x1a\x19.iot.DeleteDeviceResponse\x12C\n" +
 	"\fUpdateDevice\x12\x18.iot.UpdateDeviceRequest\x1a\x19.iot.UpdateDeviceResponse\x12C\n" +
-	"\fEnableDevice\x12\x18.iot.EnableDeviceRequest\x1a\x19.iot.EnableDeviceResponse\x12[\n" +
+	"\fEnableDevice\x12\x18.iot.EnableDeviceRequest\x1a\x19.iot.EnableDeviceResponse\x12I\n" +
+	"\x0eSaveDeviceData\x12\x1a.iot.SaveDeviceDataRequest\x1a\x1b.iot.SaveDeviceDataResponse\x12F\n" +
+	"\rGetDeviceData\x12\x19.iot.GetDeviceDataRequest\x1a\x1a.iot.GetDeviceDataResponse\x12I\n" +
+	"\x0eListDeviceData\x12\x1a.iot.ListDeviceDataRequest\x1a\x1b.iot.ListDeviceDataResponse\x12[\n" +
 	"\x14GetFrontendResources\x12 .iot.GetFrontendResourcesRequest\x1a!.iot.GetFrontendResourcesResponseB6Z4github.com/shutwt/hoshikuzu-plugin-iot/pkg/iot/protob\x06proto3"
 
 var (
@@ -1886,101 +2340,121 @@ func file_pkg_iot_proto_iot_proto_rawDescGZIP() []byte {
 	return file_pkg_iot_proto_iot_proto_rawDescData
 }
 
-var file_pkg_iot_proto_iot_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_pkg_iot_proto_iot_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_pkg_iot_proto_iot_proto_goTypes = []any{
 	(*ProductInfo)(nil),                  // 0: iot.ProductInfo
 	(*DeviceInfo)(nil),                   // 1: iot.DeviceInfo
-	(*RegisterProductRequest)(nil),       // 2: iot.RegisterProductRequest
-	(*RegisterProductResponse)(nil),      // 3: iot.RegisterProductResponse
-	(*GetProductRequest)(nil),            // 4: iot.GetProductRequest
-	(*GetProductResponse)(nil),           // 5: iot.GetProductResponse
-	(*ListProductsRequest)(nil),          // 6: iot.ListProductsRequest
-	(*ListProductsResponse)(nil),         // 7: iot.ListProductsResponse
-	(*DeleteProductRequest)(nil),         // 8: iot.DeleteProductRequest
-	(*DeleteProductResponse)(nil),        // 9: iot.DeleteProductResponse
-	(*UpdateProductRequest)(nil),         // 10: iot.UpdateProductRequest
-	(*UpdateProductResponse)(nil),        // 11: iot.UpdateProductResponse
-	(*EnableProductRequest)(nil),         // 12: iot.EnableProductRequest
-	(*EnableProductResponse)(nil),        // 13: iot.EnableProductResponse
-	(*RegisterDeviceRequest)(nil),        // 14: iot.RegisterDeviceRequest
-	(*RegisterDeviceResponse)(nil),       // 15: iot.RegisterDeviceResponse
-	(*GetDeviceRequest)(nil),             // 16: iot.GetDeviceRequest
-	(*GetDeviceResponse)(nil),            // 17: iot.GetDeviceResponse
-	(*ListDevicesRequest)(nil),           // 18: iot.ListDevicesRequest
-	(*ListDevicesResponse)(nil),          // 19: iot.ListDevicesResponse
-	(*DeleteDeviceRequest)(nil),          // 20: iot.DeleteDeviceRequest
-	(*DeleteDeviceResponse)(nil),         // 21: iot.DeleteDeviceResponse
-	(*UpdateDeviceRequest)(nil),          // 22: iot.UpdateDeviceRequest
-	(*UpdateDeviceResponse)(nil),         // 23: iot.UpdateDeviceResponse
-	(*EnableDeviceRequest)(nil),          // 24: iot.EnableDeviceRequest
-	(*EnableDeviceResponse)(nil),         // 25: iot.EnableDeviceResponse
-	(*GetFrontendResourcesRequest)(nil),  // 26: iot.GetFrontendResourcesRequest
-	(*GetFrontendResourcesResponse)(nil), // 27: iot.GetFrontendResourcesResponse
-	nil,                                  // 28: iot.ProductInfo.SpecificationsEntry
-	nil,                                  // 29: iot.ProductInfo.MetadataEntry
-	nil,                                  // 30: iot.DeviceInfo.ConfigEntry
-	nil,                                  // 31: iot.DeviceInfo.MetadataEntry
-	nil,                                  // 32: iot.RegisterProductRequest.SpecificationsEntry
-	nil,                                  // 33: iot.RegisterProductRequest.MetadataEntry
-	nil,                                  // 34: iot.UpdateProductRequest.SpecificationsEntry
-	nil,                                  // 35: iot.UpdateProductRequest.MetadataEntry
-	nil,                                  // 36: iot.RegisterDeviceRequest.ConfigEntry
-	nil,                                  // 37: iot.RegisterDeviceRequest.MetadataEntry
-	nil,                                  // 38: iot.UpdateDeviceRequest.ConfigEntry
-	nil,                                  // 39: iot.UpdateDeviceRequest.MetadataEntry
-	nil,                                  // 40: iot.GetFrontendResourcesResponse.ResourcesEntry
+	(*DeviceDataInfo)(nil),               // 2: iot.DeviceDataInfo
+	(*RegisterProductRequest)(nil),       // 3: iot.RegisterProductRequest
+	(*RegisterProductResponse)(nil),      // 4: iot.RegisterProductResponse
+	(*GetProductRequest)(nil),            // 5: iot.GetProductRequest
+	(*GetProductResponse)(nil),           // 6: iot.GetProductResponse
+	(*ListProductsRequest)(nil),          // 7: iot.ListProductsRequest
+	(*ListProductsResponse)(nil),         // 8: iot.ListProductsResponse
+	(*DeleteProductRequest)(nil),         // 9: iot.DeleteProductRequest
+	(*DeleteProductResponse)(nil),        // 10: iot.DeleteProductResponse
+	(*UpdateProductRequest)(nil),         // 11: iot.UpdateProductRequest
+	(*UpdateProductResponse)(nil),        // 12: iot.UpdateProductResponse
+	(*EnableProductRequest)(nil),         // 13: iot.EnableProductRequest
+	(*EnableProductResponse)(nil),        // 14: iot.EnableProductResponse
+	(*RegisterDeviceRequest)(nil),        // 15: iot.RegisterDeviceRequest
+	(*RegisterDeviceResponse)(nil),       // 16: iot.RegisterDeviceResponse
+	(*GetDeviceRequest)(nil),             // 17: iot.GetDeviceRequest
+	(*GetDeviceResponse)(nil),            // 18: iot.GetDeviceResponse
+	(*ListDevicesRequest)(nil),           // 19: iot.ListDevicesRequest
+	(*ListDevicesResponse)(nil),          // 20: iot.ListDevicesResponse
+	(*DeleteDeviceRequest)(nil),          // 21: iot.DeleteDeviceRequest
+	(*DeleteDeviceResponse)(nil),         // 22: iot.DeleteDeviceResponse
+	(*UpdateDeviceRequest)(nil),          // 23: iot.UpdateDeviceRequest
+	(*UpdateDeviceResponse)(nil),         // 24: iot.UpdateDeviceResponse
+	(*EnableDeviceRequest)(nil),          // 25: iot.EnableDeviceRequest
+	(*EnableDeviceResponse)(nil),         // 26: iot.EnableDeviceResponse
+	(*GetFrontendResourcesRequest)(nil),  // 27: iot.GetFrontendResourcesRequest
+	(*GetFrontendResourcesResponse)(nil), // 28: iot.GetFrontendResourcesResponse
+	(*SaveDeviceDataRequest)(nil),        // 29: iot.SaveDeviceDataRequest
+	(*SaveDeviceDataResponse)(nil),       // 30: iot.SaveDeviceDataResponse
+	(*GetDeviceDataRequest)(nil),         // 31: iot.GetDeviceDataRequest
+	(*GetDeviceDataResponse)(nil),        // 32: iot.GetDeviceDataResponse
+	(*ListDeviceDataRequest)(nil),        // 33: iot.ListDeviceDataRequest
+	(*ListDeviceDataResponse)(nil),       // 34: iot.ListDeviceDataResponse
+	nil,                                  // 35: iot.ProductInfo.SpecificationsEntry
+	nil,                                  // 36: iot.ProductInfo.MetadataEntry
+	nil,                                  // 37: iot.DeviceInfo.ConfigEntry
+	nil,                                  // 38: iot.DeviceInfo.MetadataEntry
+	nil,                                  // 39: iot.DeviceDataInfo.PayloadEntry
+	nil,                                  // 40: iot.RegisterProductRequest.SpecificationsEntry
+	nil,                                  // 41: iot.RegisterProductRequest.MetadataEntry
+	nil,                                  // 42: iot.UpdateProductRequest.SpecificationsEntry
+	nil,                                  // 43: iot.UpdateProductRequest.MetadataEntry
+	nil,                                  // 44: iot.RegisterDeviceRequest.ConfigEntry
+	nil,                                  // 45: iot.RegisterDeviceRequest.MetadataEntry
+	nil,                                  // 46: iot.UpdateDeviceRequest.ConfigEntry
+	nil,                                  // 47: iot.UpdateDeviceRequest.MetadataEntry
+	nil,                                  // 48: iot.GetFrontendResourcesResponse.ResourcesEntry
+	nil,                                  // 49: iot.SaveDeviceDataRequest.PayloadEntry
 }
 var file_pkg_iot_proto_iot_proto_depIdxs = []int32{
-	28, // 0: iot.ProductInfo.specifications:type_name -> iot.ProductInfo.SpecificationsEntry
-	29, // 1: iot.ProductInfo.metadata:type_name -> iot.ProductInfo.MetadataEntry
-	30, // 2: iot.DeviceInfo.config:type_name -> iot.DeviceInfo.ConfigEntry
-	31, // 3: iot.DeviceInfo.metadata:type_name -> iot.DeviceInfo.MetadataEntry
-	32, // 4: iot.RegisterProductRequest.specifications:type_name -> iot.RegisterProductRequest.SpecificationsEntry
-	33, // 5: iot.RegisterProductRequest.metadata:type_name -> iot.RegisterProductRequest.MetadataEntry
-	0,  // 6: iot.RegisterProductResponse.product:type_name -> iot.ProductInfo
-	0,  // 7: iot.GetProductResponse.product:type_name -> iot.ProductInfo
-	0,  // 8: iot.ListProductsResponse.products:type_name -> iot.ProductInfo
-	34, // 9: iot.UpdateProductRequest.specifications:type_name -> iot.UpdateProductRequest.SpecificationsEntry
-	35, // 10: iot.UpdateProductRequest.metadata:type_name -> iot.UpdateProductRequest.MetadataEntry
-	36, // 11: iot.RegisterDeviceRequest.config:type_name -> iot.RegisterDeviceRequest.ConfigEntry
-	37, // 12: iot.RegisterDeviceRequest.metadata:type_name -> iot.RegisterDeviceRequest.MetadataEntry
-	1,  // 13: iot.RegisterDeviceResponse.device:type_name -> iot.DeviceInfo
-	1,  // 14: iot.GetDeviceResponse.device:type_name -> iot.DeviceInfo
-	1,  // 15: iot.ListDevicesResponse.devices:type_name -> iot.DeviceInfo
-	38, // 16: iot.UpdateDeviceRequest.config:type_name -> iot.UpdateDeviceRequest.ConfigEntry
-	39, // 17: iot.UpdateDeviceRequest.metadata:type_name -> iot.UpdateDeviceRequest.MetadataEntry
-	40, // 18: iot.GetFrontendResourcesResponse.resources:type_name -> iot.GetFrontendResourcesResponse.ResourcesEntry
-	2,  // 19: iot.IoT.RegisterProduct:input_type -> iot.RegisterProductRequest
-	4,  // 20: iot.IoT.GetProduct:input_type -> iot.GetProductRequest
-	6,  // 21: iot.IoT.ListProducts:input_type -> iot.ListProductsRequest
-	8,  // 22: iot.IoT.DeleteProduct:input_type -> iot.DeleteProductRequest
-	10, // 23: iot.IoT.UpdateProduct:input_type -> iot.UpdateProductRequest
-	12, // 24: iot.IoT.EnableProduct:input_type -> iot.EnableProductRequest
-	14, // 25: iot.IoT.RegisterDevice:input_type -> iot.RegisterDeviceRequest
-	16, // 26: iot.IoT.GetDevice:input_type -> iot.GetDeviceRequest
-	18, // 27: iot.IoT.ListDevices:input_type -> iot.ListDevicesRequest
-	20, // 28: iot.IoT.DeleteDevice:input_type -> iot.DeleteDeviceRequest
-	22, // 29: iot.IoT.UpdateDevice:input_type -> iot.UpdateDeviceRequest
-	24, // 30: iot.IoT.EnableDevice:input_type -> iot.EnableDeviceRequest
-	26, // 31: iot.IoT.GetFrontendResources:input_type -> iot.GetFrontendResourcesRequest
-	3,  // 32: iot.IoT.RegisterProduct:output_type -> iot.RegisterProductResponse
-	5,  // 33: iot.IoT.GetProduct:output_type -> iot.GetProductResponse
-	7,  // 34: iot.IoT.ListProducts:output_type -> iot.ListProductsResponse
-	9,  // 35: iot.IoT.DeleteProduct:output_type -> iot.DeleteProductResponse
-	11, // 36: iot.IoT.UpdateProduct:output_type -> iot.UpdateProductResponse
-	13, // 37: iot.IoT.EnableProduct:output_type -> iot.EnableProductResponse
-	15, // 38: iot.IoT.RegisterDevice:output_type -> iot.RegisterDeviceResponse
-	17, // 39: iot.IoT.GetDevice:output_type -> iot.GetDeviceResponse
-	19, // 40: iot.IoT.ListDevices:output_type -> iot.ListDevicesResponse
-	21, // 41: iot.IoT.DeleteDevice:output_type -> iot.DeleteDeviceResponse
-	23, // 42: iot.IoT.UpdateDevice:output_type -> iot.UpdateDeviceResponse
-	25, // 43: iot.IoT.EnableDevice:output_type -> iot.EnableDeviceResponse
-	27, // 44: iot.IoT.GetFrontendResources:output_type -> iot.GetFrontendResourcesResponse
-	32, // [32:45] is the sub-list for method output_type
-	19, // [19:32] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	35, // 0: iot.ProductInfo.specifications:type_name -> iot.ProductInfo.SpecificationsEntry
+	36, // 1: iot.ProductInfo.metadata:type_name -> iot.ProductInfo.MetadataEntry
+	37, // 2: iot.DeviceInfo.config:type_name -> iot.DeviceInfo.ConfigEntry
+	38, // 3: iot.DeviceInfo.metadata:type_name -> iot.DeviceInfo.MetadataEntry
+	39, // 4: iot.DeviceDataInfo.payload:type_name -> iot.DeviceDataInfo.PayloadEntry
+	40, // 5: iot.RegisterProductRequest.specifications:type_name -> iot.RegisterProductRequest.SpecificationsEntry
+	41, // 6: iot.RegisterProductRequest.metadata:type_name -> iot.RegisterProductRequest.MetadataEntry
+	0,  // 7: iot.RegisterProductResponse.product:type_name -> iot.ProductInfo
+	0,  // 8: iot.GetProductResponse.product:type_name -> iot.ProductInfo
+	0,  // 9: iot.ListProductsResponse.products:type_name -> iot.ProductInfo
+	42, // 10: iot.UpdateProductRequest.specifications:type_name -> iot.UpdateProductRequest.SpecificationsEntry
+	43, // 11: iot.UpdateProductRequest.metadata:type_name -> iot.UpdateProductRequest.MetadataEntry
+	44, // 12: iot.RegisterDeviceRequest.config:type_name -> iot.RegisterDeviceRequest.ConfigEntry
+	45, // 13: iot.RegisterDeviceRequest.metadata:type_name -> iot.RegisterDeviceRequest.MetadataEntry
+	1,  // 14: iot.RegisterDeviceResponse.device:type_name -> iot.DeviceInfo
+	1,  // 15: iot.GetDeviceResponse.device:type_name -> iot.DeviceInfo
+	1,  // 16: iot.ListDevicesResponse.devices:type_name -> iot.DeviceInfo
+	46, // 17: iot.UpdateDeviceRequest.config:type_name -> iot.UpdateDeviceRequest.ConfigEntry
+	47, // 18: iot.UpdateDeviceRequest.metadata:type_name -> iot.UpdateDeviceRequest.MetadataEntry
+	48, // 19: iot.GetFrontendResourcesResponse.resources:type_name -> iot.GetFrontendResourcesResponse.ResourcesEntry
+	49, // 20: iot.SaveDeviceDataRequest.payload:type_name -> iot.SaveDeviceDataRequest.PayloadEntry
+	2,  // 21: iot.SaveDeviceDataResponse.data:type_name -> iot.DeviceDataInfo
+	2,  // 22: iot.GetDeviceDataResponse.data:type_name -> iot.DeviceDataInfo
+	2,  // 23: iot.ListDeviceDataResponse.data_list:type_name -> iot.DeviceDataInfo
+	3,  // 24: iot.IoT.RegisterProduct:input_type -> iot.RegisterProductRequest
+	5,  // 25: iot.IoT.GetProduct:input_type -> iot.GetProductRequest
+	7,  // 26: iot.IoT.ListProducts:input_type -> iot.ListProductsRequest
+	9,  // 27: iot.IoT.DeleteProduct:input_type -> iot.DeleteProductRequest
+	11, // 28: iot.IoT.UpdateProduct:input_type -> iot.UpdateProductRequest
+	13, // 29: iot.IoT.EnableProduct:input_type -> iot.EnableProductRequest
+	15, // 30: iot.IoT.RegisterDevice:input_type -> iot.RegisterDeviceRequest
+	17, // 31: iot.IoT.GetDevice:input_type -> iot.GetDeviceRequest
+	19, // 32: iot.IoT.ListDevices:input_type -> iot.ListDevicesRequest
+	21, // 33: iot.IoT.DeleteDevice:input_type -> iot.DeleteDeviceRequest
+	23, // 34: iot.IoT.UpdateDevice:input_type -> iot.UpdateDeviceRequest
+	25, // 35: iot.IoT.EnableDevice:input_type -> iot.EnableDeviceRequest
+	29, // 36: iot.IoT.SaveDeviceData:input_type -> iot.SaveDeviceDataRequest
+	31, // 37: iot.IoT.GetDeviceData:input_type -> iot.GetDeviceDataRequest
+	33, // 38: iot.IoT.ListDeviceData:input_type -> iot.ListDeviceDataRequest
+	27, // 39: iot.IoT.GetFrontendResources:input_type -> iot.GetFrontendResourcesRequest
+	4,  // 40: iot.IoT.RegisterProduct:output_type -> iot.RegisterProductResponse
+	6,  // 41: iot.IoT.GetProduct:output_type -> iot.GetProductResponse
+	8,  // 42: iot.IoT.ListProducts:output_type -> iot.ListProductsResponse
+	10, // 43: iot.IoT.DeleteProduct:output_type -> iot.DeleteProductResponse
+	12, // 44: iot.IoT.UpdateProduct:output_type -> iot.UpdateProductResponse
+	14, // 45: iot.IoT.EnableProduct:output_type -> iot.EnableProductResponse
+	16, // 46: iot.IoT.RegisterDevice:output_type -> iot.RegisterDeviceResponse
+	18, // 47: iot.IoT.GetDevice:output_type -> iot.GetDeviceResponse
+	20, // 48: iot.IoT.ListDevices:output_type -> iot.ListDevicesResponse
+	22, // 49: iot.IoT.DeleteDevice:output_type -> iot.DeleteDeviceResponse
+	24, // 50: iot.IoT.UpdateDevice:output_type -> iot.UpdateDeviceResponse
+	26, // 51: iot.IoT.EnableDevice:output_type -> iot.EnableDeviceResponse
+	30, // 52: iot.IoT.SaveDeviceData:output_type -> iot.SaveDeviceDataResponse
+	32, // 53: iot.IoT.GetDeviceData:output_type -> iot.GetDeviceDataResponse
+	34, // 54: iot.IoT.ListDeviceData:output_type -> iot.ListDeviceDataResponse
+	28, // 55: iot.IoT.GetFrontendResources:output_type -> iot.GetFrontendResourcesResponse
+	40, // [40:56] is the sub-list for method output_type
+	24, // [24:40] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_pkg_iot_proto_iot_proto_init() }
@@ -1994,7 +2468,7 @@ func file_pkg_iot_proto_iot_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_iot_proto_iot_proto_rawDesc), len(file_pkg_iot_proto_iot_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   41,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

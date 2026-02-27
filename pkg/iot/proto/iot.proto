@@ -21,6 +21,11 @@ service IoT {
   rpc UpdateDevice(UpdateDeviceRequest) returns (UpdateDeviceResponse);
   rpc EnableDevice(EnableDeviceRequest) returns (EnableDeviceResponse);
   
+  // Device data
+  rpc SaveDeviceData(SaveDeviceDataRequest) returns (SaveDeviceDataResponse);
+  rpc GetDeviceData(GetDeviceDataRequest) returns (GetDeviceDataResponse);
+  rpc ListDeviceData(ListDeviceDataRequest) returns (ListDeviceDataResponse);
+  
   // Frontend resources
   rpc GetFrontendResources(GetFrontendResourcesRequest) returns (GetFrontendResourcesResponse);
 }
@@ -53,6 +58,17 @@ message DeviceInfo {
   bool enabled = 11;
   int64 created_at = 12;
   int64 updated_at = 13;
+}
+
+message DeviceDataInfo {
+  string id = 1;
+  string device_id = 2;
+  string product_key = 3;
+  string device_key = 4;
+  string data_type = 5;
+  map<string, string> payload = 6;
+  int64 timestamp = 7;
+  string raw_payload = 8;
 }
 
 // Product RPCs
@@ -190,5 +206,36 @@ message GetFrontendResourcesRequest {
 
 message GetFrontendResourcesResponse {
   map<string, bytes> resources = 1;
+  string error = 2;
+}
+
+// Device Data RPCs
+message SaveDeviceDataRequest {
+  string product_key = 1;
+  string device_key = 2;
+  map<string, string> payload = 3;
+}
+
+message SaveDeviceDataResponse {
+  DeviceDataInfo data = 1;
+  string error = 2;
+}
+
+message GetDeviceDataRequest {
+  string data_id = 1;
+}
+
+message GetDeviceDataResponse {
+  DeviceDataInfo data = 1;
+  string error = 2;
+}
+
+message ListDeviceDataRequest {
+  string device_id = 1;
+  int32 limit = 2;
+}
+
+message ListDeviceDataResponse {
+  repeated DeviceDataInfo data_list = 1;
   string error = 2;
 }

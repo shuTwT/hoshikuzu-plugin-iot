@@ -1,7 +1,9 @@
 package main
 
 import (
+	"io"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -32,6 +34,12 @@ func main() {
 	}
 	defer manager.Stop()
 
+	assetsFS, err := getAssetsFS()
+	if err != nil {
+		log.Fatalf("Failed to get assets FS: %v", err)
+	}
+	httpFS := http.FS(assetsFS)
+
 	app := fiber.New(fiber.Config{
 		ErrorHandler: func(c *fiber.Ctx, err error) error {
 			code := fiber.StatusInternalServerError
@@ -50,6 +58,69 @@ func main() {
 
 	handler := iotfiber.NewIoTHandler(manager)
 	handler.RegisterRoutes(app)
+
+	app.Use(func(c *fiber.Ctx) error {
+		path := c.Path()
+
+		if len(path) >= 4 && path[:4] == "/api" {
+			return c.Next()
+		}
+
+		file, err := httpFS.Open(path)
+		if err == nil {
+			file.Close()
+			return c.Next()
+		}
+
+		indexFile, err := httpFS.Open("index.html")
+		if err != nil {
+			return c.Next()
+		}
+		defer indexFile.Close()
+
+		content, err := io.ReadAll(indexFile)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).SendString("Failed to read index.html")
+		}
+
+		c.Set("Content-Type", "text/html; charset=utf-8")
+		return c.Send(content)
+	})
+
+	app.Use("/*", func(c *fiber.Ctx) error {
+		path := c.Path()
+		file, err := httpFS.Open(path)
+		if err != nil {
+			return fiber.ErrNotFound
+		}
+		defer file.Close()
+
+		stat, err := file.Stat()
+		if err != nil {
+			return fiber.ErrNotFound
+		}
+
+		if stat.IsDir() {
+			return fiber.ErrNotFound
+		}
+
+		content, err := io.ReadAll(file)
+		if err != nil {
+			return fiber.ErrNotFound
+		}
+
+		contentType := "application/octet-stream"
+		if len(path) >= 5 && path[len(path)-5:] == ".html" {
+			contentType = "text/html; charset=utf-8"
+		} else if len(path) >= 4 && path[len(path)-4:] == ".css" {
+			contentType = "text/css; charset=utf-8"
+		} else if len(path) >= 3 && path[len(path)-3:] == ".js" {
+			contentType = "application/javascript; charset=utf-8"
+		}
+
+		c.Set("Content-Type", contentType)
+		return c.Send(content)
+	})
 
 	go func() {
 		if err := app.Listen(":3001"); err != nil {

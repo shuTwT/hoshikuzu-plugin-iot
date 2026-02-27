@@ -16,14 +16,8 @@ func NewIoTHandler(manager *host.IoTManager) *IoTHandler {
 }
 
 func (h *IoTHandler) RegisterRoutes(app *fiber.App) {
-	// Serve static files from plugin
-	app.Get("/", h.ServeIndex)
-	app.Get("/bundle.js", h.ServeBundleJS)
-	app.Get("/style.css", h.ServeStyleCSS)
-	app.Get("/assets/console/*", h.ServeStaticFile)
-	
 	api := app.Group("/api/v1/iot")
-	
+
 	// Product routes
 	api.Post("/products", h.RegisterProduct)
 	api.Get("/products", h.ListProducts)
@@ -31,7 +25,7 @@ func (h *IoTHandler) RegisterRoutes(app *fiber.App) {
 	api.Put("/products/:id", h.UpdateProduct)
 	api.Delete("/products/:id", h.DeleteProduct)
 	api.Put("/products/:id/enable", h.EnableProduct)
-	
+
 	// Device routes
 	api.Post("/devices", h.RegisterDevice)
 	api.Get("/devices", h.ListDevices)
@@ -39,89 +33,46 @@ func (h *IoTHandler) RegisterRoutes(app *fiber.App) {
 	api.Put("/devices/:id", h.UpdateDevice)
 	api.Delete("/devices/:id", h.DeleteDevice)
 	api.Put("/devices/:id/enable", h.EnableDevice)
-	
+
 	// Device data routes
 	api.Get("/devices/:id/data", h.ListDeviceData)
-	
+
 	// Frontend resources
-	api.Get("/frontend/resources", h.GetFrontendResources)
+	api.Get("/frontend/resources/style.css", h.GetStyleCSS)
+	api.Get("/frontend/resources/bundle.js", h.GetBundleJS)
 }
 
 // Static file handlers
-func (h *IoTHandler) ServeIndex(c *fiber.Ctx) error {
+func (h *IoTHandler) GetStyleCSS(c *fiber.Ctx) error {
 	resources, err := h.manager.GetPlugin().GetFrontendResources(c.Context(), "")
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString("Failed to load index page")
+		return c.Status(fiber.StatusInternalServerError).SendString("Failed to get style.css: " + err.Error())
 	}
-	
-	if indexHTML, ok := resources["assets/console/index.html"]; ok {
-		c.Set("Content-Type", "text/html; charset=utf-8")
-		return c.Send(indexHTML)
+
+	cssContent, ok := resources["assets/console/style.css"]
+	if !ok {
+		return c.Status(fiber.StatusNotFound).SendString("style.css not found")
 	}
-	
-	return c.Status(fiber.StatusNotFound).SendString("Index page not found")
+
+	c.Set("Content-Type", "text/css; charset=utf-8")
+	c.Set("Cache-Control", "public, max-age=3600")
+	return c.Send(cssContent)
 }
 
-func (h *IoTHandler) ServeBundleJS(c *fiber.Ctx) error {
+func (h *IoTHandler) GetBundleJS(c *fiber.Ctx) error {
 	resources, err := h.manager.GetPlugin().GetFrontendResources(c.Context(), "")
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString("Failed to load bundle.js")
+		return c.Status(fiber.StatusInternalServerError).SendString("Failed to get bundle.js: " + err.Error())
 	}
-	
-	if bundleJS, ok := resources["assets/console/bundle.js"]; ok {
-		c.Set("Content-Type", "application/javascript; charset=utf-8")
-		return c.Send(bundleJS)
-	}
-	
-	return c.Status(fiber.StatusNotFound).SendString("bundle.js not found")
-}
 
-func (h *IoTHandler) ServeStyleCSS(c *fiber.Ctx) error {
-	resources, err := h.manager.GetPlugin().GetFrontendResources(c.Context(), "")
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString("Failed to load style.css")
+	jsContent, ok := resources["assets/console/bundle.js"]
+	if !ok {
+		return c.Status(fiber.StatusNotFound).SendString("bundle.js not found")
 	}
-	
-	if styleCSS, ok := resources["assets/console/style.css"]; ok {
-		c.Set("Content-Type", "text/css; charset=utf-8")
-		return c.Send(styleCSS)
-	}
-	
-	return c.Status(fiber.StatusNotFound).SendString("style.css not found")
-}
 
-func (h *IoTHandler) ServeStaticFile(c *fiber.Ctx) error {
-	resources, err := h.manager.GetPlugin().GetFrontendResources(c.Context(), "")
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString("Failed to load static file")
-	}
-	
-	filePath := c.Params("*")
-	if content, ok := resources["assets/console/"+filePath]; ok {
-		// Set content type based on file extension
-		if len(filePath) > 3 {
-			ext := filePath[len(filePath)-3:]
-			switch ext {
-			case ".js":
-				c.Set("Content-Type", "application/javascript; charset=utf-8")
-			case "css":
-				c.Set("Content-Type", "text/css; charset=utf-8")
-			case "tml", "htm":
-				c.Set("Content-Type", "text/html; charset=utf-8")
-			case "png":
-				c.Set("Content-Type", "image/png")
-			case "jpg", "peg":
-				c.Set("Content-Type", "image/jpeg")
-			case "svg":
-				c.Set("Content-Type", "image/svg+xml")
-			case "ico":
-				c.Set("Content-Type", "image/x-icon")
-			}
-		}
-		return c.Send(content)
-	}
-	
-	return c.Status(fiber.StatusNotFound).SendString("File not found")
+	c.Set("Content-Type", "application/javascript; charset=utf-8")
+	c.Set("Cache-Control", "public, max-age=3600")
+	return c.Send(jsContent)
 }
 
 // Product handlers
@@ -344,14 +295,4 @@ func (h *IoTHandler) ListDeviceData(c *fiber.Ctx) error {
 		})
 	}
 	return c.JSON(dataList)
-}
-
-func (h *IoTHandler) GetFrontendResources(c *fiber.Ctx) error {
-	resources, err := h.manager.GetPlugin().GetFrontendResources(c.Context(), "")
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
-			"error": err.Error(),
-		})
-	}
-	return c.JSON(resources)
 }

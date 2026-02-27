@@ -1,31 +1,32 @@
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import { createRouter, createWebHistory } from 'vue-router'
-import App from './App.vue'
-import ProductsView from './views/ProductsView.vue'
-import DevicesView from './views/DevicesView.vue'
+import ProductsView from "./views/ProductsView.vue";
+import DevicesView from "./views/DevicesView.vue";
 
-const router = createRouter({
-  history: createWebHistory(),
+
+
+export default {
+  components: {},
   routes: [
     {
-      path: '/',
-      redirect: '/products'
+      parentName: "Iot",
+      route: {
+        path: "/products",
+        name: "products",
+        component: ProductsView,
+        meta: {
+          title: "产品",
+        },
+      },
     },
     {
-      path: '/products',
-      name: 'products',
-      component: ProductsView
+      parentName: "Iot",
+      route: {
+        path: "/devices",
+        name: "devices",
+        component: DevicesView,
+        meta: {
+          title: "设备",
+        },
+      },
     },
-    {
-      path: '/devices',
-      name: 'devices',
-      component: DevicesView
-    }
-  ]
-})
-
-const app = createApp(App)
-app.use(createPinia())
-app.use(router)
-app.mount('#app')
+  ],
+};

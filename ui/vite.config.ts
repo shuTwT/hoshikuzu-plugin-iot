@@ -1,16 +1,37 @@
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import { fileURLToPath } from "node:url";
+
+const OUT_DIR_PROD = "../cmd/plugin/assets/console";
+
+const NAME = "iot";
 
 export default defineConfig({
   plugins: [vue()],
   build: {
-    outDir: '../cmd/plugin/assets/console',
-    emptyOutDir: true,
+    outDir: OUT_DIR_PROD,
+    emptyOutDir:false,
+    lib: {
+      entry: "src/main.ts",
+      name: NAME,
+      formats: ["iife"],
+      fileName: () => "bundle.js",
+      cssFileName: "style",
+    },
     rollupOptions: {
+      external: ["vue", "vue-router", "pinia"],
       output: {
-        entryFileNames: 'bundle.js',
-        assetFileNames: 'style.css'
-      }
-    }
-  }
-})
+        globals: {
+          vue: "Vue",
+          "vue-router": "VueRouter",
+          pinia: "Pinia",
+        },
+      },
+    },
+  },
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+});

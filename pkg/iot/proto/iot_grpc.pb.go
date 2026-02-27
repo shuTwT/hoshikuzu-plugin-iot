@@ -31,6 +31,9 @@ const (
 	IoT_DeleteDevice_FullMethodName         = "/iot.IoT/DeleteDevice"
 	IoT_UpdateDevice_FullMethodName         = "/iot.IoT/UpdateDevice"
 	IoT_EnableDevice_FullMethodName         = "/iot.IoT/EnableDevice"
+	IoT_SaveDeviceData_FullMethodName       = "/iot.IoT/SaveDeviceData"
+	IoT_GetDeviceData_FullMethodName        = "/iot.IoT/GetDeviceData"
+	IoT_ListDeviceData_FullMethodName       = "/iot.IoT/ListDeviceData"
 	IoT_GetFrontendResources_FullMethodName = "/iot.IoT/GetFrontendResources"
 )
 
@@ -52,6 +55,10 @@ type IoTClient interface {
 	DeleteDevice(ctx context.Context, in *DeleteDeviceRequest, opts ...grpc.CallOption) (*DeleteDeviceResponse, error)
 	UpdateDevice(ctx context.Context, in *UpdateDeviceRequest, opts ...grpc.CallOption) (*UpdateDeviceResponse, error)
 	EnableDevice(ctx context.Context, in *EnableDeviceRequest, opts ...grpc.CallOption) (*EnableDeviceResponse, error)
+	// Device data
+	SaveDeviceData(ctx context.Context, in *SaveDeviceDataRequest, opts ...grpc.CallOption) (*SaveDeviceDataResponse, error)
+	GetDeviceData(ctx context.Context, in *GetDeviceDataRequest, opts ...grpc.CallOption) (*GetDeviceDataResponse, error)
+	ListDeviceData(ctx context.Context, in *ListDeviceDataRequest, opts ...grpc.CallOption) (*ListDeviceDataResponse, error)
 	// Frontend resources
 	GetFrontendResources(ctx context.Context, in *GetFrontendResourcesRequest, opts ...grpc.CallOption) (*GetFrontendResourcesResponse, error)
 }
@@ -184,6 +191,36 @@ func (c *ioTClient) EnableDevice(ctx context.Context, in *EnableDeviceRequest, o
 	return out, nil
 }
 
+func (c *ioTClient) SaveDeviceData(ctx context.Context, in *SaveDeviceDataRequest, opts ...grpc.CallOption) (*SaveDeviceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SaveDeviceDataResponse)
+	err := c.cc.Invoke(ctx, IoT_SaveDeviceData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *ioTClient) GetDeviceData(ctx context.Context, in *GetDeviceDataRequest, opts ...grpc.CallOption) (*GetDeviceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDeviceDataResponse)
+	err := c.cc.Invoke(ctx, IoT_GetDeviceData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *ioTClient) ListDeviceData(ctx context.Context, in *ListDeviceDataRequest, opts ...grpc.CallOption) (*ListDeviceDataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDeviceDataResponse)
+	err := c.cc.Invoke(ctx, IoT_ListDeviceData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *ioTClient) GetFrontendResources(ctx context.Context, in *GetFrontendResourcesRequest, opts ...grpc.CallOption) (*GetFrontendResourcesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetFrontendResourcesResponse)
@@ -212,6 +249,10 @@ type IoTServer interface {
 	DeleteDevice(context.Context, *DeleteDeviceRequest) (*DeleteDeviceResponse, error)
 	UpdateDevice(context.Context, *UpdateDeviceRequest) (*UpdateDeviceResponse, error)
 	EnableDevice(context.Context, *EnableDeviceRequest) (*EnableDeviceResponse, error)
+	// Device data
+	SaveDeviceData(context.Context, *SaveDeviceDataRequest) (*SaveDeviceDataResponse, error)
+	GetDeviceData(context.Context, *GetDeviceDataRequest) (*GetDeviceDataResponse, error)
+	ListDeviceData(context.Context, *ListDeviceDataRequest) (*ListDeviceDataResponse, error)
 	// Frontend resources
 	GetFrontendResources(context.Context, *GetFrontendResourcesRequest) (*GetFrontendResourcesResponse, error)
 	mustEmbedUnimplementedIoTServer()
@@ -259,6 +300,15 @@ func (UnimplementedIoTServer) UpdateDevice(context.Context, *UpdateDeviceRequest
 }
 func (UnimplementedIoTServer) EnableDevice(context.Context, *EnableDeviceRequest) (*EnableDeviceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableDevice not implemented")
+}
+func (UnimplementedIoTServer) SaveDeviceData(context.Context, *SaveDeviceDataRequest) (*SaveDeviceDataResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveDeviceData not implemented")
+}
+func (UnimplementedIoTServer) GetDeviceData(context.Context, *GetDeviceDataRequest) (*GetDeviceDataResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDeviceData not implemented")
+}
+func (UnimplementedIoTServer) ListDeviceData(context.Context, *ListDeviceDataRequest) (*ListDeviceDataResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDeviceData not implemented")
 }
 func (UnimplementedIoTServer) GetFrontendResources(context.Context, *GetFrontendResourcesRequest) (*GetFrontendResourcesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetFrontendResources not implemented")
@@ -500,6 +550,60 @@ func _IoT_EnableDevice_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IoT_SaveDeviceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveDeviceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IoTServer).SaveDeviceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IoT_SaveDeviceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IoTServer).SaveDeviceData(ctx, req.(*SaveDeviceDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IoT_GetDeviceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDeviceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IoTServer).GetDeviceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IoT_GetDeviceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IoTServer).GetDeviceData(ctx, req.(*GetDeviceDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IoT_ListDeviceData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDeviceDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IoTServer).ListDeviceData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IoT_ListDeviceData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IoTServer).ListDeviceData(ctx, req.(*ListDeviceDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IoT_GetFrontendResources_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetFrontendResourcesRequest)
 	if err := dec(in); err != nil {
@@ -572,6 +676,18 @@ var IoT_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "EnableDevice",
 			Handler:    _IoT_EnableDevice_Handler,
+		},
+		{
+			MethodName: "SaveDeviceData",
+			Handler:    _IoT_SaveDeviceData_Handler,
+		},
+		{
+			MethodName: "GetDeviceData",
+			Handler:    _IoT_GetDeviceData_Handler,
+		},
+		{
+			MethodName: "ListDeviceData",
+			Handler:    _IoT_ListDeviceData_Handler,
 		},
 		{
 			MethodName: "GetFrontendResources",
