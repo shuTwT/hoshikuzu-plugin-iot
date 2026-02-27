@@ -1,0 +1,194 @@
+syntax = "proto3";
+
+package iot;
+
+option go_package = "github.com/shutwt/hoshikuzu-plugin-iot/pkg/iot/proto";
+
+service IoT {
+  // Product management
+  rpc RegisterProduct(RegisterProductRequest) returns (RegisterProductResponse);
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+  rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+  rpc EnableProduct(EnableProductRequest) returns (EnableProductResponse);
+  
+  // Device management
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse);
+  rpc GetDevice(GetDeviceRequest) returns (GetDeviceResponse);
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse);
+  rpc DeleteDevice(DeleteDeviceRequest) returns (DeleteDeviceResponse);
+  rpc UpdateDevice(UpdateDeviceRequest) returns (UpdateDeviceResponse);
+  rpc EnableDevice(EnableDeviceRequest) returns (EnableDeviceResponse);
+  
+  // Frontend resources
+  rpc GetFrontendResources(GetFrontendResourcesRequest) returns (GetFrontendResourcesResponse);
+}
+
+message ProductInfo {
+  string id = 1;
+  string name = 2;
+  string product_type = 3;
+  string description = 4;
+  string manufacturer = 5;
+  string model = 6;
+  map<string, string> specifications = 7;
+  map<string, string> metadata = 8;
+  bool enabled = 9;
+  int64 created_at = 10;
+  int64 updated_at = 11;
+}
+
+message DeviceInfo {
+  string id = 1;
+  string name = 2;
+  string device_type = 3;
+  string protocol = 4;
+  string endpoint = 5;
+  string description = 6;
+  string status = 7;
+  string product_id = 8;
+  map<string, string> config = 9;
+  map<string, string> metadata = 10;
+  bool enabled = 11;
+  int64 created_at = 12;
+  int64 updated_at = 13;
+}
+
+// Product RPCs
+message RegisterProductRequest {
+  string name = 1;
+  string product_type = 2;
+  string description = 3;
+  string manufacturer = 4;
+  string model = 5;
+  map<string, string> specifications = 6;
+  map<string, string> metadata = 7;
+}
+
+message RegisterProductResponse {
+  ProductInfo product = 1;
+  string error = 2;
+}
+
+message GetProductRequest {
+  string product_id = 1;
+}
+
+message GetProductResponse {
+  ProductInfo product = 1;
+  string error = 2;
+}
+
+message ListProductsRequest {
+  string product_type = 1;
+}
+
+message ListProductsResponse {
+  repeated ProductInfo products = 1;
+  string error = 2;
+}
+
+message DeleteProductRequest {
+  string product_id = 1;
+}
+
+message DeleteProductResponse {
+  string error = 1;
+}
+
+message UpdateProductRequest {
+  string product_id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> specifications = 4;
+  map<string, string> metadata = 5;
+}
+
+message UpdateProductResponse {
+  string error = 1;
+}
+
+message EnableProductRequest {
+  string product_id = 1;
+  bool enabled = 2;
+}
+
+message EnableProductResponse {
+  string error = 1;
+}
+
+// Device RPCs
+message RegisterDeviceRequest {
+  string name = 1;
+  string device_type = 2;
+  string protocol = 3;
+  string endpoint = 4;
+  string description = 5;
+  string product_id = 6;
+  map<string, string> config = 7;
+  map<string, string> metadata = 8;
+}
+
+message RegisterDeviceResponse {
+  DeviceInfo device = 1;
+  string error = 2;
+}
+
+message GetDeviceRequest {
+  string device_id = 1;
+}
+
+message GetDeviceResponse {
+  DeviceInfo device = 1;
+  string error = 2;
+}
+
+message ListDevicesRequest {
+  string device_type = 1;
+  string status = 2;
+  string product_id = 3;
+}
+
+message ListDevicesResponse {
+  repeated DeviceInfo devices = 1;
+  string error = 2;
+}
+
+message DeleteDeviceRequest {
+  string device_id = 1;
+}
+
+message DeleteDeviceResponse {
+  string error = 1;
+}
+
+message UpdateDeviceRequest {
+  string device_id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> config = 4;
+  map<string, string> metadata = 5;
+}
+
+message UpdateDeviceResponse {
+  string error = 1;
+}
+
+message EnableDeviceRequest {
+  string device_id = 1;
+  bool enabled = 2;
+}
+
+message EnableDeviceResponse {
+  string error = 1;
+}
+
+message GetFrontendResourcesRequest {
+  string device_id = 1;
+}
+
+message GetFrontendResourcesResponse {
+  map<string, bytes> resources = 1;
+  string error = 2;
+}
