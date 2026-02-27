@@ -1,20 +1,31 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createRouter, createWebHistory } from 'vue-router'
-import IoTView from './views/IoTView.vue'
+import App from './App.vue'
+import ProductsView from './views/ProductsView.vue'
+import DevicesView from './views/DevicesView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: IoTView
+      redirect: '/products'
+    },
+    {
+      path: '/products',
+      name: 'products',
+      component: ProductsView
+    },
+    {
+      path: '/devices',
+      name: 'devices',
+      component: DevicesView
     }
   ]
 })
 
-const app = createApp({})
+const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 app.mount('#app')

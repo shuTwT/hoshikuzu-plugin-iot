@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   build: {
-    outDir: '../assets/console',
+    outDir: '../cmd/plugin/assets/console',
     emptyOutDir: true,
     rollupOptions: {
       output: {

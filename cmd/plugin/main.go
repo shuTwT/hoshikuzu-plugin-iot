@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"embed"
 	"flag"
 	"log"
 	"os"
@@ -13,17 +14,21 @@ import (
 	iotplugin "github.com/shutwt/hoshikuzu-plugin-iot/internal/plugin"
 	"github.com/shutwt/hoshikuzu-plugin-iot/pkg/iot"
 	mqttclient "github.com/shutwt/hoshikuzu-plugin-iot/pkg/mqtt"
+	_ "github.com/mattn/go-sqlite3"
 )
 
 var (
-	dataDir     = flag.String("data-dir", "./data", "Data directory for storing IoT data")
-	dbPath      = flag.String("db-path", "./data/iot.db", "Path to SQLite database")
-	mqttBroker  = flag.String("mqtt-broker", "localhost", "MQTT broker address")
-	mqttPort    = flag.Int("mqtt-port", 1883, "MQTT broker port")
-	mqttTopic   = flag.String("mqtt-topic", "/iot/#", "MQTT topic to subscribe")
-	mqttUser    = flag.String("mqtt-user", "", "MQTT username")
-	mqttPass    = flag.String("mqtt-pass", "", "MQTT password")
+	dataDir    = flag.String("data-dir", "./data", "Data directory for storing IoT data")
+	dbPath     = flag.String("db-path", "./data/iot.db", "Path to SQLite database")
+	mqttBroker = flag.String("mqtt-broker", "localhost", "MQTT broker address")
+	mqttPort   = flag.Int("mqtt-port", 1883, "MQTT broker port")
+	mqttTopic  = flag.String("mqtt-topic", "/iot/#", "MQTT topic to subscribe")
+	mqttUser   = flag.String("mqtt-user", "", "MQTT username")
+	mqttPass   = flag.String("mqtt-pass", "", "MQTT password")
 )
+
+//go:embed assets/console/*
+var assetsFS embed.FS
 
 func main() {
 	flag.Parse()
