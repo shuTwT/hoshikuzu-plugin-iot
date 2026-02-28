@@ -101,7 +101,6 @@
             overflow: auto;
         }
     </style>
-    <link rel="stylesheet" href="/api/v1/iot/frontend/resources/style.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vue-demi@0.14.6/lib/index.iife.min.js"></script>
@@ -122,8 +121,34 @@
         <router-view></router-view>
     </div>
 
-    <script src="/api/v1/iot/frontend/resources/bundle.js"></script>
     <script>
+        window.process={
+            env:{
+                NODE_ENV: 'production'
+            }
+        }
+    </script>
+    <script>
+        
+        (function() {
+            var timestamp = Date.now();
+            
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = '/api/v1/iot/frontend/resources/style.css?t=' + timestamp;
+            document.head.appendChild(link);
+            
+            var script = document.createElement('script');
+            script.src = '/api/v1/iot/frontend/resources/bundle.js?t=' + timestamp;
+            script.onload = function() {
+                initApp();
+            };
+            script.onerror = function() {
+                showError('加载资源失败');
+            };
+            document.body.appendChild(script);
+        })();
+
         const { createApp, computed } = Vue;
         const { createRouter, createWebHistory, useRoute } = VueRouter;
         const { createPinia } = Pinia;
@@ -215,10 +240,6 @@
                 console.error('Failed to initialize app:', error);
                 showError('初始化失败: ' + error.message);
             }
-        }
-
-        if (window.iot) {
-            initApp();
         }
     </script>
 </body>

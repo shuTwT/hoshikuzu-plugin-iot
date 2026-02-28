@@ -1,135 +1,124 @@
 <template>
-  <div class="devices-view">
-    <div class="header">
-      <h1>设备管理</h1>
-      <button @click="openCreateForm" class="btn-primary">创建设备</button>
-    </div>
+  <div>
+    <n-space justify="space-between" align="center" style="margin-bottom: 16px;">
+      <n-h2>设备管理</n-h2>
+      <n-button type="primary" @click="openCreateForm">
+        <template #icon>
+          <n-icon><plus-outlined /></n-icon>
+        </template>
+        创建设备
+      </n-button>
+    </n-space>
 
-    <div v-if="showCreateForm" class="modal">
-      <div class="modal-content">
-        <h2>{{ editingDevice ? '编辑设备' : '创建设备' }}</h2>
-        <form @submit.prevent="handleSubmit">
-          <div class="form-group">
-            <label>设备名称 *</label>
-            <input v-model="formData.name" required />
-          </div>
-          <div class="form-group">
-            <label>设备类型 *</label>
-            <select v-model="formData.device_type" required>
-              <option value="sensor">传感器</option>
-              <option value="actuator">执行器</option>
-              <option value="gateway">网关</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>关联产品</label>
-            <select v-model="formData.product_id" @change="onProductChange">
-              <option value="">无</option>
-              <option v-for="product in products" :key="product.id" :value="product.id">
-                {{ product.name }}
-              </option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Product Key</label>
-            <div class="input-with-btn">
-              <input v-model="formData.product_key" placeholder="选择产品自动填入" readonly />
-              <button type="button" @click="generateProductKey" class="btn-generate">生成</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Device Key</label>
-            <div class="input-with-btn">
-              <input v-model="formData.device_key" placeholder="点击按钮生成" readonly />
-              <button type="button" @click="generateDeviceKey" class="btn-generate">生成</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>描述</label>
-            <textarea v-model="formData.description"></textarea>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn-primary">{{ editingDevice ? '更新' : '创建' }}</button>
-            <button type="button" @click="cancelForm" class="btn-secondary">取消</button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <n-space style="margin-bottom: 16px;">
+      <n-select
+        v-model:value="filterDeviceType"
+        :options="deviceTypeOptions"
+        placeholder="设备类型"
+        clearable
+        style="width: 150px;"
+        @update:value="loadDevices"
+      />
+      <n-select
+        v-model:value="filterStatus"
+        :options="statusOptions"
+        placeholder="设备状态"
+        clearable
+        style="width: 150px;"
+        @update:value="loadDevices"
+      />
+      <n-select
+        v-model:value="filterProduct"
+        :options="productOptions"
+        placeholder="关联产品"
+        clearable
+        style="width: 200px;"
+        @update:value="loadDevices"
+      />
+    </n-space>
 
-    <div v-if="showDataModal" class="modal">
-      <div class="modal-content large">
-        <h2>设备数据 - {{ selectedDevice?.name }}</h2>
-        <button @click="showDataModal = false" class="close-btn">×</button>
-        <div v-if="deviceData.length === 0" class="empty-state">
-          暂无数据
-        </div>
-        <div v-else class="data-list">
-          <div v-for="data in deviceData" :key="data.id" class="data-item">
-            <div class="data-header">
-              <span class="data-time">{{ formatTime(data.timestamp) }}</span>
-              <span class="data-type">{{ data.data_type }}</span>
-            </div>
-            <pre class="data-payload">{{ JSON.stringify(data.payload, null, 2) }}</pre>
-          </div>
-        </div>
-      </div>
-    </div>
+    <n-data-table
+      :columns="columns"
+      :data="devices"
+      :loading="loading"
+      :row-key="row => row.id"
+    />
 
-    <div class="filters">
-      <select v-model="filterDeviceType" @change="loadDevices">
-        <option value="">所有类型</option>
-        <option value="sensor">传感器</option>
-        <option value="actuator">执行器</option>
-        <option value="gateway">网关</option>
-      </select>
-      <select v-model="filterStatus" @change="loadDevices">
-        <option value="">所有状态</option>
-        <option value="online">在线</option>
-        <option value="offline">离线</option>
-      </select>
-      <select v-model="filterProduct" @change="loadDevices">
-        <option value="">所有产品</option>
-        <option v-for="product in products" :key="product.id" :value="product.id">
-          {{ product.name }}
-        </option>
-      </select>
-    </div>
+    <n-modal
+      v-model:show="showCreateForm"
+      preset="dialog"
+      :title="editingDevice ? '编辑设备' : '创建设备'"
+      positive-text="提交"
+      negative-text="取消"
+      :positive-button-props="{ type: 'primary' }"
+      @positive-click="handleSubmit"
+      @negative-click="cancelForm"
+      style="width: 600px;"
+    >
+      <n-form ref="formRef" :model="formData" :rules="rules" label-placement="left" label-width="100">
+        <n-form-item path="name" label="设备名称">
+          <n-input v-model:value="formData.name" placeholder="请输入设备名称" />
+        </n-form-item>
+        <n-form-item path="device_type" label="设备类型">
+          <n-select v-model:value="formData.device_type" :options="deviceTypeOptions" placeholder="请选择设备类型" />
+        </n-form-item>
+        <n-form-item path="product_id" label="关联产品">
+          <n-select
+            v-model:value="formData.product_id"
+            :options="productOptions"
+            placeholder="请选择关联产品"
+            clearable
+            @update:value="onProductChange"
+          />
+        </n-form-item>
+        <n-form-item path="product_key" label="Product Key">
+          <n-input v-model:value="formData.product_key" placeholder="选择产品自动填入" readonly />
+        </n-form-item>
+        <n-form-item path="device_key" label="Device Key">
+          <n-input-group>
+            <n-input v-model:value="formData.device_key" placeholder="点击按钮生成" readonly />
+            <n-button type="primary" @click="generateDeviceKey">生成</n-button>
+          </n-input-group>
+        </n-form-item>
+        <n-form-item path="description" label="描述">
+          <n-input
+            v-model:value="formData.description"
+            type="textarea"
+            placeholder="请输入描述"
+            :autosize="{ minRows: 3, maxRows: 5 }"
+          />
+        </n-form-item>
+      </n-form>
+    </n-modal>
 
-    <div v-if="devices.length === 0" class="empty-state">
-      暂无设备数据
-    </div>
-
-    <div v-else class="devices-grid">
-      <div v-for="device in devices" :key="device.id" class="device-card">
-        <div class="card-header">
-          <h3>{{ device.name }}</h3>
-          <span :class="['status-badge', device.status]">
-            {{ device.status === 'online' ? '在线' : '离线' }}
-          </span>
-        </div>
-        <div class="card-body">
-          <p><strong>类型:</strong> {{ getDeviceTypeLabel(device.device_type) }}</p>
-          <p><strong>Product Key:</strong> {{ device.product_key || '-' }}</p>
-          <p><strong>Device Key:</strong> {{ device.device_key || '-' }}</p>
-          <p><strong>状态:</strong> {{ device.enabled ? '已启用' : '已禁用' }}</p>
-        </div>
-        <div class="card-actions">
-          <button @click="viewData(device)" class="btn-info">查看数据</button>
-          <button @click="toggleEnabled(device)" :class="device.enabled ? 'btn-warning' : 'btn-success'">
-            {{ device.enabled ? '禁用' : '启用' }}
-          </button>
-          <button @click="editDevice(device)" class="btn-secondary">编辑</button>
-          <button @click="deleteDevice(device.id)" class="btn-danger">删除</button>
-        </div>
-      </div>
-    </div>
+    <n-modal
+      v-model:show="showDataModal"
+      preset="card"
+      :title="`设备数据 - ${selectedDevice?.name || ''}`"
+      style="width: 800px;"
+    >
+      <n-empty v-if="deviceData.length === 0" description="暂无数据" />
+      <n-space v-else vertical>
+        <n-card v-for="data in deviceData" :key="data.id" size="small">
+          <template #header>
+            <n-space justify="space-between">
+              <n-text>{{ formatTime(data.timestamp) }}</n-text>
+              <n-tag type="info">{{ data.data_type }}</n-tag>
+            </n-space>
+          </template>
+          <n-code :code="JSON.stringify(data.payload, null, 2)" language="json" />
+        </n-card>
+      </n-space>
+    </n-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { h, ref, computed, onMounted } from 'vue'
+import { NButton, NSpace, NTag, NPopconfirm } from 'naive-ui'
 import { deviceApi, productApi, type Device, type Product, type DeviceData } from '../api/iot'
 
+const loading = ref(false)
 const devices = ref<Device[]>([])
 const products = ref<Product[]>([])
 const deviceData = ref<DeviceData[]>([])
@@ -137,18 +126,131 @@ const selectedDevice = ref<Device | null>(null)
 const showCreateForm = ref(false)
 const showDataModal = ref(false)
 const editingDevice = ref<Device | null>(null)
-const filterDeviceType = ref('')
-const filterStatus = ref('')
-const filterProduct = ref('')
+const filterDeviceType = ref<string | null>(null)
+const filterStatus = ref<string | null>(null)
+const filterProduct = ref<string | null>(null)
 
+const formRef = ref()
 const formData = ref({
   name: '',
   device_type: 'sensor',
   description: '',
-  product_id: '',
+  product_id: null as string | null,
   product_key: '',
   device_key: ''
 })
+
+const rules = {
+  name: { required: true, message: '请输入设备名称', trigger: 'blur' },
+  device_type: { required: true, message: '请选择设备类型', trigger: 'change' }
+}
+
+const deviceTypeOptions = [
+  { label: '传感器', value: 'sensor' },
+  { label: '执行器', value: 'actuator' },
+  { label: '网关', value: 'gateway' }
+]
+
+const statusOptions = [
+  { label: '在线', value: 'online' },
+  { label: '离线', value: 'offline' }
+]
+
+const productOptions = computed(() => 
+  products.value.map(p => ({
+    label: p.name,
+    value: p.id
+  }))
+)
+
+const getDeviceTypeLabel = (type: string) => {
+  const item = deviceTypeOptions.find(opt => opt.value === type)
+  return item?.label || type
+}
+
+const formatTime = (timestamp: number) => {
+  return new Date(timestamp * 1000).toLocaleString('zh-CN')
+}
+
+const columns = [
+  {
+    title: '设备名称',
+    key: 'name'
+  },
+  {
+    title: '设备类型',
+    key: 'device_type',
+    render(row: Device) {
+      return getDeviceTypeLabel(row.device_type)
+    }
+  },
+  {
+    title: 'Product Key',
+    key: 'product_key',
+    render(row: Device) {
+      return row.product_key || '-'
+    }
+  },
+  {
+    title: 'Device Key',
+    key: 'device_key',
+    render(row: Device) {
+      return row.device_key || '-'
+    }
+  },
+  {
+    title: '状态',
+    key: 'status',
+    render(row: Device) {
+      return h(NTag, {
+        type: row.status === 'online' ? 'success' : 'error'
+      }, { default: () => row.status === 'online' ? '在线' : '离线' })
+    }
+  },
+  {
+    title: '启用状态',
+    key: 'enabled',
+    render(row: Device) {
+      return h(NTag, {
+        type: row.enabled ? 'success' : 'warning'
+      }, { default: () => row.enabled ? '已启用' : '已禁用' })
+    }
+  },
+  {
+    title: '操作',
+    key: 'actions',
+    width: 280,
+    render(row: Device) {
+      return h(NSpace, {}, {
+        default: () => [
+          h(NButton, {
+            size: 'small',
+            type: 'info',
+            onClick: () => viewData(row)
+          }, { default: () => '查看数据' }),
+          h(NButton, {
+            size: 'small',
+            type: row.enabled ? 'warning' : 'success',
+            onClick: () => toggleEnabled(row)
+          }, { default: () => row.enabled ? '禁用' : '启用' }),
+          h(NButton, {
+            size: 'small',
+            onClick: () => editDevice(row)
+          }, { default: () => '编辑' }),
+          h(NPopconfirm, {
+            onPositiveClick: () => deleteDevice(row.id)
+          }, {
+            trigger: () => h(NButton, {
+              size: 'small',
+              type: 'error'
+            }, { default: () => '删除' }),
+            default: () => '确定要删除这个设备吗？'
+          })
+        ]
+      })
+    }
+  }
+]
 
 const generateRandomKey = (): string => {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -159,40 +261,33 @@ const generateRandomKey = (): string => {
   return result
 }
 
-const generateProductKey = () => {
-  formData.value.product_key = generateRandomKey()
-}
-
 const generateDeviceKey = () => {
   formData.value.device_key = generateRandomKey()
 }
 
-const onProductChange = () => {
-  if (formData.value.product_id) {
-    const product = products.value.find(p => p.id === formData.value.product_id)
+const onProductChange = (value: string | null) => {
+  if (value) {
+    const product = products.value.find(p => p.id === value)
     if (product && product.product_key) {
       formData.value.product_key = product.product_key
     }
+  } else {
+    formData.value.product_key = ''
   }
 }
 
 const openCreateForm = () => {
-  cancelForm()
+  editingDevice.value = null
+  formData.value = {
+    name: '',
+    device_type: 'sensor',
+    description: '',
+    product_id: null,
+    product_key: '',
+    device_key: ''
+  }
   generateDeviceKey()
   showCreateForm.value = true
-}
-
-const getDeviceTypeLabel = (type: string) => {
-  const labels: Record<string, string> = {
-    sensor: '传感器',
-    actuator: '执行器',
-    gateway: '网关'
-  }
-  return labels[type] || type
-}
-
-const formatTime = (timestamp: number) => {
-  return new Date(timestamp * 1000).toLocaleString('zh-CN')
 }
 
 const loadProducts = async () => {
@@ -204,6 +299,7 @@ const loadProducts = async () => {
 }
 
 const loadDevices = async () => {
+  loading.value = true
   try {
     devices.value = await deviceApi.list({
       device_type: filterDeviceType.value || undefined,
@@ -212,22 +308,24 @@ const loadDevices = async () => {
     })
   } catch (error) {
     console.error('Failed to load devices:', error)
-    alert('加载设备列表失败')
+  } finally {
+    loading.value = false
   }
 }
 
 const handleSubmit = async () => {
   try {
+    await formRef.value?.validate()
     if (editingDevice.value) {
       await deviceApi.update(editingDevice.value.id, formData.value)
     } else {
       await deviceApi.create(formData.value)
     }
     await loadDevices()
-    cancelForm()
+    showCreateForm.value = false
   } catch (error) {
     console.error('Failed to save device:', error)
-    alert('保存设备失败')
+    return false
   }
 }
 
@@ -237,7 +335,7 @@ const editDevice = (device: Device) => {
     name: device.name,
     device_type: device.device_type,
     description: device.description,
-    product_id: device.product_id,
+    product_id: device.product_id || null,
     product_key: device.product_key,
     device_key: device.device_key
   }
@@ -245,14 +343,11 @@ const editDevice = (device: Device) => {
 }
 
 const deleteDevice = async (id: string) => {
-  if (!confirm('确定要删除这个设备吗？')) return
-  
   try {
     await deviceApi.delete(id)
     await loadDevices()
   } catch (error) {
     console.error('Failed to delete device:', error)
-    alert('删除设备失败')
   }
 }
 
@@ -262,7 +357,6 @@ const toggleEnabled = async (device: Device) => {
     await loadDevices()
   } catch (error) {
     console.error('Failed to toggle device:', error)
-    alert('操作失败')
   }
 }
 
@@ -273,21 +367,12 @@ const viewData = async (device: Device) => {
     showDataModal.value = true
   } catch (error) {
     console.error('Failed to load device data:', error)
-    alert('加载设备数据失败')
   }
 }
 
 const cancelForm = () => {
   showCreateForm.value = false
   editingDevice.value = null
-  formData.value = {
-    name: '',
-    device_type: 'sensor',
-    description: '',
-    product_id: '',
-    product_key: '',
-    device_key: ''
-  }
 }
 
 onMounted(() => {
@@ -295,339 +380,3 @@ onMounted(() => {
   loadDevices()
 })
 </script>
-
-<style scoped>
-.devices-view {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-}
-
-.header h1 {
-  margin: 0;
-  color: #333;
-}
-
-.filters {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.filters select {
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-  min-width: 150px;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  background: #f5f5f5;
-  border-radius: 8px;
-  color: #999;
-}
-
-.devices-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 20px;
-}
-
-.device-card {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 20px;
-  background: #f8f9fa;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.card-header h3 {
-  margin: 0;
-  color: #333;
-}
-
-.status-badge {
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.status-badge.online {
-  background: #d4edda;
-  color: #155724;
-}
-
-.status-badge.offline {
-  background: #f8d7da;
-  color: #721c24;
-}
-
-.card-body {
-  padding: 20px;
-}
-
-.card-body p {
-  margin: 8px 0;
-  color: #666;
-  font-size: 14px;
-}
-
-.card-actions {
-  display: flex;
-  gap: 8px;
-  padding: 15px 20px;
-  border-top: 1px solid #e0e0e0;
-  flex-wrap: wrap;
-}
-
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal-content {
-  background: white;
-  padding: 30px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 500px;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-}
-
-.modal-content.large {
-  max-width: 800px;
-}
-
-.modal-content h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-.close-btn {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-  color: #999;
-  line-height: 1;
-}
-
-.close-btn:hover {
-  color: #333;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 500;
-  color: #555;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-.form-group textarea {
-  min-height: 80px;
-  resize: vertical;
-}
-
-.input-with-btn {
-  display: flex;
-  gap: 8px;
-}
-
-.input-with-btn input {
-  flex: 1;
-  background: #f5f5f5;
-}
-
-.btn-generate {
-  padding: 8px 16px;
-  background: #17a2b8;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.btn-generate:hover {
-  background: #138496;
-}
-
-.form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.data-list {
-  max-height: 500px;
-  overflow-y: auto;
-}
-
-.data-item {
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  margin-bottom: 15px;
-  overflow: hidden;
-}
-
-.data-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 15px;
-  background: #f8f9fa;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.data-time {
-  color: #666;
-  font-size: 13px;
-}
-
-.data-type {
-  background: #007bff;
-  color: white;
-  padding: 2px 8px;
-  border-radius: 3px;
-  font-size: 12px;
-}
-
-.data-payload {
-  margin: 0;
-  padding: 15px;
-  background: #f8f9fa;
-  font-size: 13px;
-  overflow-x: auto;
-}
-
-.btn-primary {
-  background: #007bff;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-primary:hover {
-  background: #0056b3;
-}
-
-.btn-secondary {
-  background: #6c757d;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-secondary:hover {
-  background: #5a6268;
-}
-
-.btn-info {
-  background: #17a2b8;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-info:hover {
-  background: #138496;
-}
-
-.btn-success {
-  background: #28a745;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-success:hover {
-  background: #218838;
-}
-
-.btn-warning {
-  background: #ffc107;
-  color: #212529;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-warning:hover {
-  background: #e0a800;
-}
-
-.btn-danger {
-  background: #dc3545;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn-danger:hover {
-  background: #c82333;
-}
-</style>
