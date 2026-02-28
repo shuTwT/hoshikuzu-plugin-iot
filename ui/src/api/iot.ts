@@ -2,6 +2,7 @@ export interface Product {
   id: string
   name: string
   product_type: string
+  product_key: string
   description: string
   manufacturer: string
   model: string
@@ -16,8 +17,6 @@ export interface Device {
   id: string
   name: string
   device_type: string
-  protocol: string
-  endpoint: string
   description: string
   status: string
   product_id: string

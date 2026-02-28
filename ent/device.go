@@ -23,10 +23,6 @@ type Device struct {
 	Name string `json:"name,omitempty"`
 	// 设备类型
 	DeviceType string `json:"device_type,omitempty"`
-	// 通信协议
-	Protocol string `json:"protocol,omitempty"`
-	// 设备端点
-	Endpoint string `json:"endpoint,omitempty"`
 	// 设备描述
 	Description string `json:"description,omitempty"`
 	// 设备状态
@@ -95,7 +91,7 @@ func (*Device) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case device.FieldCreatedAt, device.FieldUpdatedAt:
 			values[i] = new(sql.NullInt64)
-		case device.FieldID, device.FieldName, device.FieldDeviceType, device.FieldProtocol, device.FieldEndpoint, device.FieldDescription, device.FieldStatus, device.FieldProductID, device.FieldProductKey, device.FieldDeviceKey:
+		case device.FieldID, device.FieldName, device.FieldDeviceType, device.FieldDescription, device.FieldStatus, device.FieldProductID, device.FieldProductKey, device.FieldDeviceKey:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -129,18 +125,6 @@ func (_m *Device) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field device_type", values[i])
 			} else if value.Valid {
 				_m.DeviceType = value.String
-			}
-		case device.FieldProtocol:
-			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field protocol", values[i])
-			} else if value.Valid {
-				_m.Protocol = value.String
-			}
-		case device.FieldEndpoint:
-			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field endpoint", values[i])
-			} else if value.Valid {
-				_m.Endpoint = value.String
 			}
 		case device.FieldDescription:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -257,12 +241,6 @@ func (_m *Device) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("device_type=")
 	builder.WriteString(_m.DeviceType)
-	builder.WriteString(", ")
-	builder.WriteString("protocol=")
-	builder.WriteString(_m.Protocol)
-	builder.WriteString(", ")
-	builder.WriteString("endpoint=")
-	builder.WriteString(_m.Endpoint)
 	builder.WriteString(", ")
 	builder.WriteString("description=")
 	builder.WriteString(_m.Description)

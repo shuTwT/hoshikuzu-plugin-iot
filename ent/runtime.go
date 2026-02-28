@@ -16,19 +16,19 @@ func init() {
 	deviceFields := schema.Device{}.Fields()
 	_ = deviceFields
 	// deviceDescStatus is the schema descriptor for status field.
-	deviceDescStatus := deviceFields[6].Descriptor()
+	deviceDescStatus := deviceFields[4].Descriptor()
 	// device.DefaultStatus holds the default value on creation for the status field.
 	device.DefaultStatus = deviceDescStatus.Default.(string)
 	// deviceDescEnabled is the schema descriptor for enabled field.
-	deviceDescEnabled := deviceFields[12].Descriptor()
+	deviceDescEnabled := deviceFields[10].Descriptor()
 	// device.DefaultEnabled holds the default value on creation for the enabled field.
 	device.DefaultEnabled = deviceDescEnabled.Default.(bool)
 	// deviceDescCreatedAt is the schema descriptor for created_at field.
-	deviceDescCreatedAt := deviceFields[13].Descriptor()
+	deviceDescCreatedAt := deviceFields[11].Descriptor()
 	// device.DefaultCreatedAt holds the default value on creation for the created_at field.
 	device.DefaultCreatedAt = deviceDescCreatedAt.Default.(func() int64)
 	// deviceDescUpdatedAt is the schema descriptor for updated_at field.
-	deviceDescUpdatedAt := deviceFields[14].Descriptor()
+	deviceDescUpdatedAt := deviceFields[12].Descriptor()
 	// device.DefaultUpdatedAt holds the default value on creation for the updated_at field.
 	device.DefaultUpdatedAt = deviceDescUpdatedAt.Default.(func() int64)
 	devicedataFields := schema.DeviceData{}.Fields()

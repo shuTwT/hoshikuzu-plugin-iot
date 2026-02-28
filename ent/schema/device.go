@@ -19,10 +19,6 @@ func (Device) Fields() []ent.Field {
 			Comment("设备名称"),
 		field.String("device_type").
 			Comment("设备类型"),
-		field.String("protocol").
-			Comment("通信协议"),
-		field.String("endpoint").
-			Comment("设备端点"),
 		field.Text("description").
 			Optional().
 			Comment("设备描述"),

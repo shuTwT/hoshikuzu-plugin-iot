@@ -33,18 +33,6 @@ func (_c *DeviceCreate) SetDeviceType(v string) *DeviceCreate {
 	return _c
 }
 
-// SetProtocol sets the "protocol" field.
-func (_c *DeviceCreate) SetProtocol(v string) *DeviceCreate {
-	_c.mutation.SetProtocol(v)
-	return _c
-}
-
-// SetEndpoint sets the "endpoint" field.
-func (_c *DeviceCreate) SetEndpoint(v string) *DeviceCreate {
-	_c.mutation.SetEndpoint(v)
-	return _c
-}
-
 // SetDescription sets the "description" field.
 func (_c *DeviceCreate) SetDescription(v string) *DeviceCreate {
 	_c.mutation.SetDescription(v)
@@ -256,12 +244,6 @@ func (_c *DeviceCreate) check() error {
 	if _, ok := _c.mutation.DeviceType(); !ok {
 		return &ValidationError{Name: "device_type", err: errors.New(`ent: missing required field "Device.device_type"`)}
 	}
-	if _, ok := _c.mutation.Protocol(); !ok {
-		return &ValidationError{Name: "protocol", err: errors.New(`ent: missing required field "Device.protocol"`)}
-	}
-	if _, ok := _c.mutation.Endpoint(); !ok {
-		return &ValidationError{Name: "endpoint", err: errors.New(`ent: missing required field "Device.endpoint"`)}
-	}
 	if _, ok := _c.mutation.Status(); !ok {
 		return &ValidationError{Name: "status", err: errors.New(`ent: missing required field "Device.status"`)}
 	}
@@ -316,14 +298,6 @@ func (_c *DeviceCreate) createSpec() (*Device, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.DeviceType(); ok {
 		_spec.SetField(device.FieldDeviceType, field.TypeString, value)
 		_node.DeviceType = value
-	}
-	if value, ok := _c.mutation.Protocol(); ok {
-		_spec.SetField(device.FieldProtocol, field.TypeString, value)
-		_node.Protocol = value
-	}
-	if value, ok := _c.mutation.Endpoint(); ok {
-		_spec.SetField(device.FieldEndpoint, field.TypeString, value)
-		_node.Endpoint = value
 	}
 	if value, ok := _c.mutation.Description(); ok {
 		_spec.SetField(device.FieldDescription, field.TypeString, value)

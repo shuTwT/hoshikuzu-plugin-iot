@@ -57,34 +57,6 @@ func (_u *DeviceUpdate) SetNillableDeviceType(v *string) *DeviceUpdate {
 	return _u
 }
 
-// SetProtocol sets the "protocol" field.
-func (_u *DeviceUpdate) SetProtocol(v string) *DeviceUpdate {
-	_u.mutation.SetProtocol(v)
-	return _u
-}
-
-// SetNillableProtocol sets the "protocol" field if the given value is not nil.
-func (_u *DeviceUpdate) SetNillableProtocol(v *string) *DeviceUpdate {
-	if v != nil {
-		_u.SetProtocol(*v)
-	}
-	return _u
-}
-
-// SetEndpoint sets the "endpoint" field.
-func (_u *DeviceUpdate) SetEndpoint(v string) *DeviceUpdate {
-	_u.mutation.SetEndpoint(v)
-	return _u
-}
-
-// SetNillableEndpoint sets the "endpoint" field if the given value is not nil.
-func (_u *DeviceUpdate) SetNillableEndpoint(v *string) *DeviceUpdate {
-	if v != nil {
-		_u.SetEndpoint(*v)
-	}
-	return _u
-}
-
 // SetDescription sets the "description" field.
 func (_u *DeviceUpdate) SetDescription(v string) *DeviceUpdate {
 	_u.mutation.SetDescription(v)
@@ -353,12 +325,6 @@ func (_u *DeviceUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.DeviceType(); ok {
 		_spec.SetField(device.FieldDeviceType, field.TypeString, value)
 	}
-	if value, ok := _u.mutation.Protocol(); ok {
-		_spec.SetField(device.FieldProtocol, field.TypeString, value)
-	}
-	if value, ok := _u.mutation.Endpoint(); ok {
-		_spec.SetField(device.FieldEndpoint, field.TypeString, value)
-	}
 	if value, ok := _u.mutation.Description(); ok {
 		_spec.SetField(device.FieldDescription, field.TypeString, value)
 	}
@@ -525,34 +491,6 @@ func (_u *DeviceUpdateOne) SetDeviceType(v string) *DeviceUpdateOne {
 func (_u *DeviceUpdateOne) SetNillableDeviceType(v *string) *DeviceUpdateOne {
 	if v != nil {
 		_u.SetDeviceType(*v)
-	}
-	return _u
-}
-
-// SetProtocol sets the "protocol" field.
-func (_u *DeviceUpdateOne) SetProtocol(v string) *DeviceUpdateOne {
-	_u.mutation.SetProtocol(v)
-	return _u
-}
-
-// SetNillableProtocol sets the "protocol" field if the given value is not nil.
-func (_u *DeviceUpdateOne) SetNillableProtocol(v *string) *DeviceUpdateOne {
-	if v != nil {
-		_u.SetProtocol(*v)
-	}
-	return _u
-}
-
-// SetEndpoint sets the "endpoint" field.
-func (_u *DeviceUpdateOne) SetEndpoint(v string) *DeviceUpdateOne {
-	_u.mutation.SetEndpoint(v)
-	return _u
-}
-
-// SetNillableEndpoint sets the "endpoint" field if the given value is not nil.
-func (_u *DeviceUpdateOne) SetNillableEndpoint(v *string) *DeviceUpdateOne {
-	if v != nil {
-		_u.SetEndpoint(*v)
 	}
 	return _u
 }
@@ -854,12 +792,6 @@ func (_u *DeviceUpdateOne) sqlSave(ctx context.Context) (_node *Device, err erro
 	}
 	if value, ok := _u.mutation.DeviceType(); ok {
 		_spec.SetField(device.FieldDeviceType, field.TypeString, value)
-	}
-	if value, ok := _u.mutation.Protocol(); ok {
-		_spec.SetField(device.FieldProtocol, field.TypeString, value)
-	}
-	if value, ok := _u.mutation.Endpoint(); ok {
-		_spec.SetField(device.FieldEndpoint, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Description(); ok {
 		_spec.SetField(device.FieldDescription, field.TypeString, value)

@@ -38,8 +38,6 @@ type DeviceMutation struct {
 	id             *string
 	name           *string
 	device_type    *string
-	protocol       *string
-	endpoint       *string
 	description    *string
 	status         *string
 	product_key    *string
@@ -236,78 +234,6 @@ func (m *DeviceMutation) OldDeviceType(ctx context.Context) (v string, err error
 // ResetDeviceType resets all changes to the "device_type" field.
 func (m *DeviceMutation) ResetDeviceType() {
 	m.device_type = nil
-}
-
-// SetProtocol sets the "protocol" field.
-func (m *DeviceMutation) SetProtocol(s string) {
-	m.protocol = &s
-}
-
-// Protocol returns the value of the "protocol" field in the mutation.
-func (m *DeviceMutation) Protocol() (r string, exists bool) {
-	v := m.protocol
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// OldProtocol returns the old "protocol" field's value of the Device entity.
-// If the Device object wasn't provided to the builder, the object is fetched from the database.
-// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *DeviceMutation) OldProtocol(ctx context.Context) (v string, err error) {
-	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldProtocol is only allowed on UpdateOne operations")
-	}
-	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldProtocol requires an ID field in the mutation")
-	}
-	oldValue, err := m.oldValue(ctx)
-	if err != nil {
-		return v, fmt.Errorf("querying old value for OldProtocol: %w", err)
-	}
-	return oldValue.Protocol, nil
-}
-
-// ResetProtocol resets all changes to the "protocol" field.
-func (m *DeviceMutation) ResetProtocol() {
-	m.protocol = nil
-}
-
-// SetEndpoint sets the "endpoint" field.
-func (m *DeviceMutation) SetEndpoint(s string) {
-	m.endpoint = &s
-}
-
-// Endpoint returns the value of the "endpoint" field in the mutation.
-func (m *DeviceMutation) Endpoint() (r string, exists bool) {
-	v := m.endpoint
-	if v == nil {
-		return
-	}
-	return *v, true
-}
-
-// OldEndpoint returns the old "endpoint" field's value of the Device entity.
-// If the Device object wasn't provided to the builder, the object is fetched from the database.
-// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *DeviceMutation) OldEndpoint(ctx context.Context) (v string, err error) {
-	if !m.op.Is(OpUpdateOne) {
-		return v, errors.New("OldEndpoint is only allowed on UpdateOne operations")
-	}
-	if m.id == nil || m.oldValue == nil {
-		return v, errors.New("OldEndpoint requires an ID field in the mutation")
-	}
-	oldValue, err := m.oldValue(ctx)
-	if err != nil {
-		return v, fmt.Errorf("querying old value for OldEndpoint: %w", err)
-	}
-	return oldValue.Endpoint, nil
-}
-
-// ResetEndpoint resets all changes to the "endpoint" field.
-func (m *DeviceMutation) ResetEndpoint() {
-	m.endpoint = nil
 }
 
 // SetDescription sets the "description" field.
@@ -903,18 +829,12 @@ func (m *DeviceMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *DeviceMutation) Fields() []string {
-	fields := make([]string, 0, 14)
+	fields := make([]string, 0, 12)
 	if m.name != nil {
 		fields = append(fields, device.FieldName)
 	}
 	if m.device_type != nil {
 		fields = append(fields, device.FieldDeviceType)
-	}
-	if m.protocol != nil {
-		fields = append(fields, device.FieldProtocol)
-	}
-	if m.endpoint != nil {
-		fields = append(fields, device.FieldEndpoint)
 	}
 	if m.description != nil {
 		fields = append(fields, device.FieldDescription)
@@ -958,10 +878,6 @@ func (m *DeviceMutation) Field(name string) (ent.Value, bool) {
 		return m.Name()
 	case device.FieldDeviceType:
 		return m.DeviceType()
-	case device.FieldProtocol:
-		return m.Protocol()
-	case device.FieldEndpoint:
-		return m.Endpoint()
 	case device.FieldDescription:
 		return m.Description()
 	case device.FieldStatus:
@@ -995,10 +911,6 @@ func (m *DeviceMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldName(ctx)
 	case device.FieldDeviceType:
 		return m.OldDeviceType(ctx)
-	case device.FieldProtocol:
-		return m.OldProtocol(ctx)
-	case device.FieldEndpoint:
-		return m.OldEndpoint(ctx)
 	case device.FieldDescription:
 		return m.OldDescription(ctx)
 	case device.FieldStatus:
@@ -1041,20 +953,6 @@ func (m *DeviceMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetDeviceType(v)
-		return nil
-	case device.FieldProtocol:
-		v, ok := value.(string)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.SetProtocol(v)
-		return nil
-	case device.FieldEndpoint:
-		v, ok := value.(string)
-		if !ok {
-			return fmt.Errorf("unexpected type %T for field %s", value, name)
-		}
-		m.SetEndpoint(v)
 		return nil
 	case device.FieldDescription:
 		v, ok := value.(string)
@@ -1246,12 +1144,6 @@ func (m *DeviceMutation) ResetField(name string) error {
 		return nil
 	case device.FieldDeviceType:
 		m.ResetDeviceType()
-		return nil
-	case device.FieldProtocol:
-		m.ResetProtocol()
-		return nil
-	case device.FieldEndpoint:
-		m.ResetEndpoint()
 		return nil
 	case device.FieldDescription:
 		m.ResetDescription()

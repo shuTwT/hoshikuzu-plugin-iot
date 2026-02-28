@@ -48,11 +48,11 @@ message DeviceInfo {
   string id = 1;
   string name = 2;
   string device_type = 3;
-  string protocol = 4;
-  string endpoint = 5;
-  string description = 6;
-  string status = 7;
-  string product_id = 8;
+  string description = 4;
+  string status = 5;
+  string product_id = 6;
+  string product_key = 7;
+  string device_key = 8;
   map<string, string> config = 9;
   map<string, string> metadata = 10;
   bool enabled = 11;
@@ -138,10 +138,10 @@ message EnableProductResponse {
 message RegisterDeviceRequest {
   string name = 1;
   string device_type = 2;
-  string protocol = 3;
-  string endpoint = 4;
-  string description = 5;
-  string product_id = 6;
+  string description = 3;
+  string product_id = 4;
+  string product_key = 5;
+  string device_key = 6;
   map<string, string> config = 7;
   map<string, string> metadata = 8;
 }

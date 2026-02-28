@@ -181,8 +181,6 @@ func (h *IoTHandler) RegisterDevice(c *fiber.Ctx) error {
 	var req struct {
 		Name        string                 `json:"name"`
 		DeviceType  string                 `json:"device_type"`
-		Protocol    string                 `json:"protocol"`
-		Endpoint    string                 `json:"endpoint"`
 		Description string                 `json:"description"`
 		ProductID   string                 `json:"product_id"`
 		ProductKey  string                 `json:"product_key"`
@@ -201,10 +199,10 @@ func (h *IoTHandler) RegisterDevice(c *fiber.Ctx) error {
 		c.Context(),
 		req.Name,
 		req.DeviceType,
-		req.Protocol,
-		req.Endpoint,
 		req.Description,
 		req.ProductID,
+		req.ProductKey,
+		req.DeviceKey,
 		req.Config,
 		req.Metadata,
 	)

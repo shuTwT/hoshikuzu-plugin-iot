@@ -129,8 +129,6 @@ func (s *EntStorage) SaveDevice(ctx context.Context, d *Device) error {
 		SetID(d.ID).
 		SetName(d.Name).
 		SetDeviceType(d.DeviceType).
-		SetProtocol(d.Protocol).
-		SetEndpoint(d.Endpoint).
 		SetNillableDescription(&d.Description).
 		SetStatus(d.Status).
 		SetNillableProductID(&d.ProductID).
@@ -157,8 +155,6 @@ func (s *EntStorage) GetDevice(ctx context.Context, deviceID string) (*Device, e
 		ID:          d.ID,
 		Name:        d.Name,
 		DeviceType:  d.DeviceType,
-		Protocol:    d.Protocol,
-		Endpoint:    d.Endpoint,
 		Description: d.Description,
 		Status:      d.Status,
 		ProductID:   d.ProductID,
@@ -187,8 +183,6 @@ func (s *EntStorage) GetDeviceByKeys(ctx context.Context, productKey, deviceKey 
 		ID:          d.ID,
 		Name:        d.Name,
 		DeviceType:  d.DeviceType,
-		Protocol:    d.Protocol,
-		Endpoint:    d.Endpoint,
 		Description: d.Description,
 		Status:      d.Status,
 		ProductID:   d.ProductID,
@@ -226,8 +220,6 @@ func (s *EntStorage) ListDevices(ctx context.Context, deviceType, status, produc
 			ID:          d.ID,
 			Name:        d.Name,
 			DeviceType:  d.DeviceType,
-			Protocol:    d.Protocol,
-			Endpoint:    d.Endpoint,
 			Description: d.Description,
 			Status:      d.Status,
 			ProductID:   d.ProductID,

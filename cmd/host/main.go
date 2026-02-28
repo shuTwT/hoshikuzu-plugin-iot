@@ -68,8 +68,11 @@ func main() {
 
 		file, err := httpFS.Open(path)
 		if err == nil {
+			stat, err := file.Stat()
 			file.Close()
-			return c.Next()
+			if err == nil && !stat.IsDir() {
+				return c.Next()
+			}
 		}
 
 		indexFile, err := httpFS.Open("index.html")
@@ -89,6 +92,10 @@ func main() {
 
 	app.Use("/*", func(c *fiber.Ctx) error {
 		path := c.Path()
+		if path == "/" {
+			path = "/index.html"
+		}
+
 		file, err := httpFS.Open(path)
 		if err != nil {
 			return fiber.ErrNotFound

@@ -2,7 +2,7 @@
   <div class="devices-view">
     <div class="header">
       <h1>设备管理</h1>
-      <button @click="showCreateForm = true" class="btn-primary">创建设备</button>
+      <button @click="openCreateForm" class="btn-primary">创建设备</button>
     </div>
 
     <div v-if="showCreateForm" class="modal">
@@ -22,22 +22,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label>通信协议 *</label>
-            <select v-model="formData.protocol" required>
-              <option value="mqtt">MQTT</option>
-              <option value="http">HTTP</option>
-              <option value="coap">CoAP</option>
-              <option value="modbus">Modbus</option>
-              <option value="custom">自定义</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>设备端点 *</label>
-            <input v-model="formData.endpoint" required placeholder="例如: mqtt://localhost:1883" />
-          </div>
-          <div class="form-group">
             <label>关联产品</label>
-            <select v-model="formData.product_id">
+            <select v-model="formData.product_id" @change="onProductChange">
               <option value="">无</option>
               <option v-for="product in products" :key="product.id" :value="product.id">
                 {{ product.name }}
@@ -46,11 +32,17 @@
           </div>
           <div class="form-group">
             <label>Product Key</label>
-            <input v-model="formData.product_key" placeholder="用于MQTT主题" />
+            <div class="input-with-btn">
+              <input v-model="formData.product_key" placeholder="选择产品自动填入" readonly />
+              <button type="button" @click="generateProductKey" class="btn-generate">生成</button>
+            </div>
           </div>
           <div class="form-group">
             <label>Device Key</label>
-            <input v-model="formData.device_key" placeholder="用于MQTT主题" />
+            <div class="input-with-btn">
+              <input v-model="formData.device_key" placeholder="点击按钮生成" readonly />
+              <button type="button" @click="generateDeviceKey" class="btn-generate">生成</button>
+            </div>
           </div>
           <div class="form-group">
             <label>描述</label>
@@ -117,8 +109,6 @@
         </div>
         <div class="card-body">
           <p><strong>类型:</strong> {{ getDeviceTypeLabel(device.device_type) }}</p>
-          <p><strong>协议:</strong> {{ device.protocol.toUpperCase() }}</p>
-          <p><strong>端点:</strong> {{ device.endpoint }}</p>
           <p><strong>Product Key:</strong> {{ device.product_key || '-' }}</p>
           <p><strong>Device Key:</strong> {{ device.device_key || '-' }}</p>
           <p><strong>状态:</strong> {{ device.enabled ? '已启用' : '已禁用' }}</p>
@@ -154,13 +144,43 @@ const filterProduct = ref('')
 const formData = ref({
   name: '',
   device_type: 'sensor',
-  protocol: 'mqtt',
-  endpoint: '',
   description: '',
   product_id: '',
   product_key: '',
   device_key: ''
 })
+
+const generateRandomKey = (): string => {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  let result = ''
+  for (let i = 0; i < 10; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length))
+  }
+  return result
+}
+
+const generateProductKey = () => {
+  formData.value.product_key = generateRandomKey()
+}
+
+const generateDeviceKey = () => {
+  formData.value.device_key = generateRandomKey()
+}
+
+const onProductChange = () => {
+  if (formData.value.product_id) {
+    const product = products.value.find(p => p.id === formData.value.product_id)
+    if (product && product.product_key) {
+      formData.value.product_key = product.product_key
+    }
+  }
+}
+
+const openCreateForm = () => {
+  cancelForm()
+  generateDeviceKey()
+  showCreateForm.value = true
+}
 
 const getDeviceTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
@@ -216,8 +236,6 @@ const editDevice = (device: Device) => {
   formData.value = {
     name: device.name,
     device_type: device.device_type,
-    protocol: device.protocol,
-    endpoint: device.endpoint,
     description: device.description,
     product_id: device.product_id,
     product_key: device.product_key,
@@ -265,8 +283,6 @@ const cancelForm = () => {
   formData.value = {
     name: '',
     device_type: 'sensor',
-    protocol: 'mqtt',
-    endpoint: '',
     description: '',
     product_id: '',
     product_key: '',
@@ -457,6 +473,31 @@ onMounted(() => {
 .form-group textarea {
   min-height: 80px;
   resize: vertical;
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-btn input {
+  flex: 1;
+  background: #f5f5f5;
+}
+
+.btn-generate {
+  padding: 8px 16px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.btn-generate:hover {
+  background: #138496;
 }
 
 .form-actions {

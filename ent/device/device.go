@@ -16,10 +16,6 @@ const (
 	FieldName = "name"
 	// FieldDeviceType holds the string denoting the device_type field in the database.
 	FieldDeviceType = "device_type"
-	// FieldProtocol holds the string denoting the protocol field in the database.
-	FieldProtocol = "protocol"
-	// FieldEndpoint holds the string denoting the endpoint field in the database.
-	FieldEndpoint = "endpoint"
 	// FieldDescription holds the string denoting the description field in the database.
 	FieldDescription = "description"
 	// FieldStatus holds the string denoting the status field in the database.
@@ -67,8 +63,6 @@ var Columns = []string{
 	FieldID,
 	FieldName,
 	FieldDeviceType,
-	FieldProtocol,
-	FieldEndpoint,
 	FieldDescription,
 	FieldStatus,
 	FieldProductID,
@@ -118,16 +112,6 @@ func ByName(opts ...sql.OrderTermOption) OrderOption {
 // ByDeviceType orders the results by the device_type field.
 func ByDeviceType(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldDeviceType, opts...).ToFunc()
-}
-
-// ByProtocol orders the results by the protocol field.
-func ByProtocol(opts ...sql.OrderTermOption) OrderOption {
-	return sql.OrderByField(FieldProtocol, opts...).ToFunc()
-}
-
-// ByEndpoint orders the results by the endpoint field.
-func ByEndpoint(opts ...sql.OrderTermOption) OrderOption {
-	return sql.OrderByField(FieldEndpoint, opts...).ToFunc()
 }
 
 // ByDescription orders the results by the description field.

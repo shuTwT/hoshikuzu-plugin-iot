@@ -117,14 +117,14 @@ func (c *GRPCClient) EnableProduct(ctx context.Context, productID string, enable
 }
 
 // Device methods
-func (c *GRPCClient) RegisterDevice(ctx context.Context, name, deviceType, protocol, endpoint, description, productID string, config, metadata map[string]interface{}) (*Device, error) {
+func (c *GRPCClient) RegisterDevice(ctx context.Context, name, deviceType, description, productID, productKey, deviceKey string, config, metadata map[string]interface{}) (*Device, error) {
 	resp, err := c.client.RegisterDevice(ctx, &pb.RegisterDeviceRequest{
 		Name:        name,
 		DeviceType:  deviceType,
-		Protocol:    protocol,
-		Endpoint:    endpoint,
 		Description: description,
 		ProductId:   productID,
+		ProductKey:  productKey,
+		DeviceKey:   deviceKey,
 		Config:      convertMapToStringMap(config),
 		Metadata:    convertMapToStringMap(metadata),
 	})
@@ -342,7 +342,7 @@ func (s *GRPCServer) EnableProduct(ctx context.Context, req *pb.EnableProductReq
 
 // Device methods
 func (s *GRPCServer) RegisterDevice(ctx context.Context, req *pb.RegisterDeviceRequest) (*pb.RegisterDeviceResponse, error) {
-	device, err := s.Impl.RegisterDevice(ctx, req.Name, req.DeviceType, req.Protocol, req.Endpoint, req.Description, req.ProductId, convertStringMapToInterfaceMap(req.Config), convertStringMapToInterfaceMap(req.Metadata))
+	device, err := s.Impl.RegisterDevice(ctx, req.Name, req.DeviceType, req.Description, req.ProductId, req.ProductKey, req.DeviceKey, convertStringMapToInterfaceMap(req.Config), convertStringMapToInterfaceMap(req.Metadata))
 	if err != nil {
 		return &pb.RegisterDeviceResponse{Error: err.Error()}, nil
 	}
@@ -525,11 +525,11 @@ func protoToDevice(d *pb.DeviceInfo) *Device {
 		ID:          d.Id,
 		Name:        d.Name,
 		DeviceType:  d.DeviceType,
-		Protocol:    d.Protocol,
-		Endpoint:    d.Endpoint,
 		Description: d.Description,
 		Status:      d.Status,
 		ProductID:   d.ProductId,
+		ProductKey:  d.ProductKey,
+		DeviceKey:   d.DeviceKey,
 		Config:      convertStringMapToInterfaceMap(d.Config),
 		Metadata:    convertStringMapToInterfaceMap(d.Metadata),
 		Enabled:     d.Enabled,
@@ -546,11 +546,11 @@ func deviceToProto(d *Device) *pb.DeviceInfo {
 		Id:          d.ID,
 		Name:        d.Name,
 		DeviceType:  d.DeviceType,
-		Protocol:    d.Protocol,
-		Endpoint:    d.Endpoint,
 		Description: d.Description,
 		Status:      d.Status,
 		ProductId:   d.ProductID,
+		ProductKey:  d.ProductKey,
+		DeviceKey:   d.DeviceKey,
 		Config:      convertMapToStringMap(d.Config),
 		Metadata:    convertMapToStringMap(d.Metadata),
 		Enabled:     d.Enabled,

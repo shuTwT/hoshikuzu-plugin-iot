@@ -13,8 +13,6 @@ var (
 		{Name: "id", Type: field.TypeString, Unique: true},
 		{Name: "name", Type: field.TypeString},
 		{Name: "device_type", Type: field.TypeString},
-		{Name: "protocol", Type: field.TypeString},
-		{Name: "endpoint", Type: field.TypeString},
 		{Name: "description", Type: field.TypeString, Nullable: true, Size: 2147483647},
 		{Name: "status", Type: field.TypeString, Default: "offline"},
 		{Name: "product_key", Type: field.TypeString, Nullable: true},
@@ -34,7 +32,7 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "devices_products_devices",
-				Columns:    []*schema.Column{DevicesColumns[14]},
+				Columns:    []*schema.Column{DevicesColumns[12]},
 				RefColumns: []*schema.Column{ProductsColumns[0]},
 				OnDelete:   schema.SetNull,
 			},

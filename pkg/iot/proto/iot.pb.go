@@ -150,11 +150,11 @@ type DeviceInfo struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	DeviceType    string                 `protobuf:"bytes,3,opt,name=device_type,json=deviceType,proto3" json:"device_type,omitempty"`
-	Protocol      string                 `protobuf:"bytes,4,opt,name=protocol,proto3" json:"protocol,omitempty"`
-	Endpoint      string                 `protobuf:"bytes,5,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
-	Description   string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
-	Status        string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
-	ProductId     string                 `protobuf:"bytes,8,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	ProductId     string                 `protobuf:"bytes,6,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ProductKey    string                 `protobuf:"bytes,7,opt,name=product_key,json=productKey,proto3" json:"product_key,omitempty"`
+	DeviceKey     string                 `protobuf:"bytes,8,opt,name=device_key,json=deviceKey,proto3" json:"device_key,omitempty"`
 	Config        map[string]string      `protobuf:"bytes,9,rep,name=config,proto3" json:"config,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	Metadata      map[string]string      `protobuf:"bytes,10,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	Enabled       bool                   `protobuf:"varint,11,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -215,20 +215,6 @@ func (x *DeviceInfo) GetDeviceType() string {
 	return ""
 }
 
-func (x *DeviceInfo) GetProtocol() string {
-	if x != nil {
-		return x.Protocol
-	}
-	return ""
-}
-
-func (x *DeviceInfo) GetEndpoint() string {
-	if x != nil {
-		return x.Endpoint
-	}
-	return ""
-}
-
 func (x *DeviceInfo) GetDescription() string {
 	if x != nil {
 		return x.Description
@@ -246,6 +232,20 @@ func (x *DeviceInfo) GetStatus() string {
 func (x *DeviceInfo) GetProductId() string {
 	if x != nil {
 		return x.ProductId
+	}
+	return ""
+}
+
+func (x *DeviceInfo) GetProductKey() string {
+	if x != nil {
+		return x.ProductKey
+	}
+	return ""
+}
+
+func (x *DeviceInfo) GetDeviceKey() string {
+	if x != nil {
+		return x.DeviceKey
 	}
 	return ""
 }
@@ -1031,10 +1031,10 @@ type RegisterDeviceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	DeviceType    string                 `protobuf:"bytes,2,opt,name=device_type,json=deviceType,proto3" json:"device_type,omitempty"`
-	Protocol      string                 `protobuf:"bytes,3,opt,name=protocol,proto3" json:"protocol,omitempty"`
-	Endpoint      string                 `protobuf:"bytes,4,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
-	Description   string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
-	ProductId     string                 `protobuf:"bytes,6,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	ProductId     string                 `protobuf:"bytes,4,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ProductKey    string                 `protobuf:"bytes,5,opt,name=product_key,json=productKey,proto3" json:"product_key,omitempty"`
+	DeviceKey     string                 `protobuf:"bytes,6,opt,name=device_key,json=deviceKey,proto3" json:"device_key,omitempty"`
 	Config        map[string]string      `protobuf:"bytes,7,rep,name=config,proto3" json:"config,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	Metadata      map[string]string      `protobuf:"bytes,8,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
@@ -1085,20 +1085,6 @@ func (x *RegisterDeviceRequest) GetDeviceType() string {
 	return ""
 }
 
-func (x *RegisterDeviceRequest) GetProtocol() string {
-	if x != nil {
-		return x.Protocol
-	}
-	return ""
-}
-
-func (x *RegisterDeviceRequest) GetEndpoint() string {
-	if x != nil {
-		return x.Endpoint
-	}
-	return ""
-}
-
 func (x *RegisterDeviceRequest) GetDescription() string {
 	if x != nil {
 		return x.Description
@@ -1109,6 +1095,20 @@ func (x *RegisterDeviceRequest) GetDescription() string {
 func (x *RegisterDeviceRequest) GetProductId() string {
 	if x != nil {
 		return x.ProductId
+	}
+	return ""
+}
+
+func (x *RegisterDeviceRequest) GetProductKey() string {
+	if x != nil {
+		return x.ProductKey
+	}
+	return ""
+}
+
+func (x *RegisterDeviceRequest) GetDeviceKey() string {
+	if x != nil {
+		return x.DeviceKey
 	}
 	return ""
 }
@@ -2125,19 +2125,21 @@ const file_pkg_iot_proto_iot_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xa2\x04\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xaa\x04\n" +
 	"\n" +
 	"DeviceInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
 	"\vdevice_type\x18\x03 \x01(\tR\n" +
-	"deviceType\x12\x1a\n" +
-	"\bprotocol\x18\x04 \x01(\tR\bprotocol\x12\x1a\n" +
-	"\bendpoint\x18\x05 \x01(\tR\bendpoint\x12 \n" +
-	"\vdescription\x18\x06 \x01(\tR\vdescription\x12\x16\n" +
-	"\x06status\x18\a \x01(\tR\x06status\x12\x1d\n" +
+	"deviceType\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12\x1d\n" +
 	"\n" +
-	"product_id\x18\b \x01(\tR\tproductId\x123\n" +
+	"product_id\x18\x06 \x01(\tR\tproductId\x12\x1f\n" +
+	"\vproduct_key\x18\a \x01(\tR\n" +
+	"productKey\x12\x1d\n" +
+	"\n" +
+	"device_key\x18\b \x01(\tR\tdeviceKey\x123\n" +
 	"\x06config\x18\t \x03(\v2\x1b.iot.DeviceInfo.ConfigEntryR\x06config\x129\n" +
 	"\bmetadata\x18\n" +
 	" \x03(\v2\x1d.iot.DeviceInfo.MetadataEntryR\bmetadata\x12\x18\n" +
@@ -2220,16 +2222,18 @@ const file_pkg_iot_proto_iot_proto_rawDesc = "" +
 	"product_id\x18\x01 \x01(\tR\tproductId\x12\x18\n" +
 	"\aenabled\x18\x02 \x01(\bR\aenabled\"-\n" +
 	"\x15EnableProductResponse\x12\x14\n" +
-	"\x05error\x18\x01 \x01(\tR\x05error\"\xc3\x03\n" +
+	"\x05error\x18\x01 \x01(\tR\x05error\"\xcb\x03\n" +
 	"\x15RegisterDeviceRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1f\n" +
 	"\vdevice_type\x18\x02 \x01(\tR\n" +
-	"deviceType\x12\x1a\n" +
-	"\bprotocol\x18\x03 \x01(\tR\bprotocol\x12\x1a\n" +
-	"\bendpoint\x18\x04 \x01(\tR\bendpoint\x12 \n" +
-	"\vdescription\x18\x05 \x01(\tR\vdescription\x12\x1d\n" +
+	"deviceType\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x1d\n" +
 	"\n" +
-	"product_id\x18\x06 \x01(\tR\tproductId\x12>\n" +
+	"product_id\x18\x04 \x01(\tR\tproductId\x12\x1f\n" +
+	"\vproduct_key\x18\x05 \x01(\tR\n" +
+	"productKey\x12\x1d\n" +
+	"\n" +
+	"device_key\x18\x06 \x01(\tR\tdeviceKey\x12>\n" +
 	"\x06config\x18\a \x03(\v2&.iot.RegisterDeviceRequest.ConfigEntryR\x06config\x12D\n" +
 	"\bmetadata\x18\b \x03(\v2(.iot.RegisterDeviceRequest.MetadataEntryR\bmetadata\x1a9\n" +
 	"\vConfigEntry\x12\x10\n" +

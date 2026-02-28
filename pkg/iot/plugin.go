@@ -78,16 +78,16 @@ func (p *IoTPluginImpl) EnableProduct(ctx context.Context, productID string, ena
 }
 
 // Device management
-func (p *IoTPluginImpl) RegisterDevice(ctx context.Context, name, deviceType, protocol, endpoint, description, productID string, config, metadata map[string]interface{}) (*Device, error) {
+func (p *IoTPluginImpl) RegisterDevice(ctx context.Context, name, deviceType, description, productID, productKey, deviceKey string, config, metadata map[string]interface{}) (*Device, error) {
 	device := &Device{
 		ID:          generateID(),
 		Name:        name,
 		DeviceType:  deviceType,
-		Protocol:    protocol,
-		Endpoint:    endpoint,
 		Description: description,
 		Status:      "offline",
 		ProductID:   productID,
+		ProductKey:  productKey,
+		DeviceKey:   deviceKey,
 		Config:      config,
 		Metadata:    metadata,
 		Enabled:     false,

@@ -23,6 +23,13 @@
             </select>
           </div>
           <div class="form-group">
+            <label>Product Key</label>
+            <div class="input-with-btn">
+              <input v-model="formData.product_key" placeholder="点击按钮生成" readonly />
+              <button type="button" @click="generateProductKey" class="btn-generate">生成</button>
+            </div>
+          </div>
+          <div class="form-group">
             <label>制造商</label>
             <input v-model="formData.manufacturer" />
           </div>
@@ -66,6 +73,7 @@
         </div>
         <div class="card-body">
           <p><strong>类型:</strong> {{ getProductTypeLabel(product.product_type) }}</p>
+          <p><strong>Product Key:</strong> {{ product.product_key || '-' }}</p>
           <p><strong>制造商:</strong> {{ product.manufacturer || '-' }}</p>
           <p><strong>型号:</strong> {{ product.model || '-' }}</p>
           <p><strong>描述:</strong> {{ product.description || '-' }}</p>
@@ -94,10 +102,24 @@ const filterType = ref('')
 const formData = ref({
   name: '',
   product_type: 'sensor',
+  product_key: '',
   description: '',
   manufacturer: '',
   model: ''
 })
+
+const generateRandomKey = (): string => {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  let result = ''
+  for (let i = 0; i < 10; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length))
+  }
+  return result
+}
+
+const generateProductKey = () => {
+  formData.value.product_key = generateRandomKey()
+}
 
 const getProductTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
@@ -138,6 +160,7 @@ const editProduct = (product: Product) => {
   formData.value = {
     name: product.name,
     product_type: product.product_type,
+    product_key: product.product_key || '',
     description: product.description,
     manufacturer: product.manufacturer,
     model: product.model
@@ -173,6 +196,7 @@ const cancelForm = () => {
   formData.value = {
     name: '',
     product_type: 'sensor',
+    product_key: '',
     description: '',
     manufacturer: '',
     model: ''
@@ -335,6 +359,31 @@ onMounted(() => {
 .form-group textarea {
   min-height: 80px;
   resize: vertical;
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-btn input {
+  flex: 1;
+  background: #f5f5f5;
+}
+
+.btn-generate {
+  padding: 8px 16px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.btn-generate:hover {
+  background: #138496;
 }
 
 .form-actions {

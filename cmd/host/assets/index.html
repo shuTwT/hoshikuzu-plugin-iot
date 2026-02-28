@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IoT 管理平台</title>
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+        body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
                 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
                 sans-serif;
@@ -53,10 +56,55 @@
         #app {
             min-height: 100vh;
         }
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 240px;
+            background: #2c3e50;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #34495e;
+        }
+        .sidebar-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 0;
+        }
+        .nav-item {
+            display: block;
+            padding: 12px 20px;
+            color: #b8c7ce;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: #34495e;
+            color: #fff;
+        }
+        .nav-item.active {
+            background: #3498db;
+            color: #fff;
+        }
+        .main-content {
+            flex: 1;
+            overflow: auto;
+        }
     </style>
     <link rel="stylesheet" href="/api/v1/iot/frontend/resources/style.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-demi@0.14.6/lib/index.iife.min.js"></script>
     <script src="https://unpkg.com/pinia@2/dist/pinia.iife.prod.js"></script>
 </head>
 <body>
@@ -76,8 +124,8 @@
 
     <script src="/api/v1/iot/frontend/resources/bundle.js"></script>
     <script>
-        const { createApp, h } = Vue;
-        const { createRouter, createWebHistory } = VueRouter;
+        const { createApp, computed } = Vue;
+        const { createRouter, createWebHistory, useRoute } = VueRouter;
         const { createPinia } = Pinia;
 
         function hideLoading() {
@@ -91,46 +139,67 @@
         }
 
         function initApp() {
-            if (!window.iot) {
-                showError('IoT 模块未加载');
-                return;
-            }
-
             try {
                 const iotModule = window.iot;
 
-                const IotLayout = {
-                    name: 'IotLayout',
-                    template: '<router-view></router-view>'
+                const menuItems = iotModule.routes.map(item => ({
+                    path: item.route.path,
+                    name: item.route.name,
+                    title: item.route.meta?.title || item.route.name
+                }));
+
+                const AppLayout = {
+                    name: 'AppLayout',
+                    template: `
+                        <div class="app-layout">
+                            <aside class="sidebar">
+                                <div class="sidebar-header">
+                                    <h2>IoT 管理平台</h2>
+                                </div>
+                                <nav class="sidebar-nav">
+                                    <router-link 
+                                        v-for="item in menuItems" 
+                                        :key="item.path"
+                                        :to="item.path"
+                                        class="nav-item"
+                                        :class="{ active: isActive(item.path) }"
+                                    >
+                                        {{ item.title }}
+                                    </router-link>
+                                </nav>
+                            </aside>
+                            <main class="main-content">
+                                <router-view></router-view>
+                            </main>
+                        </div>
+                    `,
+                    setup() {
+                        const route = useRoute();
+                        const isActive = (path) => route.path === path;
+                        return { menuItems, isActive };
+                    }
                 };
 
-                const childRoutes = iotModule.routes.map(item => item.route);
-
-                const routes = [
-                    {
-                        path: '/',
-                        redirect: '/products'
-                    },
-                    {
-                        path: '/iot',
-                        name: 'Iot',
-                        component: IotLayout,
-                        children: childRoutes
-                    }
+                const finalRoutes = [
+                    { path: '/', redirect: '/products' }
                 ];
 
-                childRoutes.forEach(route => {
-                    routes.push({
-                        path: route.path,
-                        name: route.name,
-                        component: route.component,
-                        meta: route.meta
+                iotModule.routes.forEach(item => {
+                    finalRoutes.push({
+                        path: item.route.path,
+                        component: AppLayout,
+                        children: [{
+                            path: '',
+                            name: item.route.name,
+                            component: item.route.component,
+                            meta: item.route.meta
+                        }]
                     });
                 });
 
                 const router = createRouter({
                     history: createWebHistory(),
-                    routes: routes
+                    routes: finalRoutes
                 });
 
                 const pinia = createPinia();
@@ -148,27 +217,8 @@
             }
         }
 
-        window.onerror = function(msg, url, lineNo, columnNo, error) {
-            console.error('Error: ', msg, url, lineNo, columnNo, error);
-            showError('加载失败: ' + msg);
-            return false;
-        };
-
         if (window.iot) {
             initApp();
-        } else {
-            let checkCount = 0;
-            const maxChecks = 50;
-            const checkInterval = setInterval(function() {
-                checkCount++;
-                if (window.iot) {
-                    clearInterval(checkInterval);
-                    initApp();
-                } else if (checkCount >= maxChecks) {
-                    clearInterval(checkInterval);
-                    showError('IoT 模块加载超时');
-                }
-            }, 100);
         }
     </script>
 </body>
